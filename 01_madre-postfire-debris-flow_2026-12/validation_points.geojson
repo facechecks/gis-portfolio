@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"name": "validation_points",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "SLO sinkhole (Mission St, Broad-Chorro)", "lon": -120.6704464, "lat": 35.2886261, "geocoded": true, "fs": null, "cls": null }, "geometry": { "type": "Point", "coordinates": [ -120.6704464, 35.2886261 ] } },
+{ "type": "Feature", "properties": { "name": "Avila Beach flood (First & San Francisco)", "lon": 35.157, "lat": -120.732, "geocoded": false, "fs": null, "cls": null }, "geometry": { "type": "Point", "coordinates": [ 35.157, -120.732 ] } },
+{ "type": "Feature", "properties": { "name": "Grover Beach flood (~6 in)", "lon": -120.621837, "lat": 35.1209452, "geocoded": true, "fs": null, "cls": null }, "geometry": { "type": "Point", "coordinates": [ -120.621837, 35.1209452 ] } }
+]
+}

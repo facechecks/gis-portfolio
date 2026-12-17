@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madre Landscape Explorer — post-fire debris-flow susceptibility</title>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/proj4@2.15.2/dist/proj4.js"></script>
+<style>
+  html,body{margin:0;height:100%;font-family:system-ui,Segoe UI,sans-serif;background:#e9edf0}
+  #map{position:absolute;inset:0;background:#e9edf0}
+  .panel{position:absolute;background:#fff;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.3);padding:10px 14px;font-size:13px}
+  #controls{top:12px;left:12px}
+  #legend{bottom:28px;left:12px}
+  #legend .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+  footer{position:absolute;bottom:0;left:0;right:0;background:rgba(255,255,255,.85);font-size:11px;padding:4px 10px;color:#444}
+  label{display:block;margin:3px 0;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="controls" class="panel">
+  <b>Madre Landscape Explorer</b><br>
+  <label><input type="checkbox" id="t-classes" checked> Susceptibility classes</label>
+  <label><input type="checkbox" id="t-scar" checked> Debris-flow scar (P01)</label>
+  <span style="color:#666">Click the map for the susceptibility class.</span>
+</div>
+
+<div id="legend" class="panel">
+  <b>Susceptibility</b><br>
+  <span class="sw" style="background:#d64537"></span>Very high — 6.0%<br>
+  <span class="sw" style="background:#f0952c"></span>High — 7.4%<br>
+  <span class="sw" style="background:#f5d642"></span>Moderate — 8.5%<br>
+  <span class="sw" style="background:#ddd"></span>Low — 78.0%
+</div>
+
+<footer>Source: Project 01 (SHALSTAB pipeline) — 30 m DEM window, susceptibility classes, mapped scar. Tiles pre-rendered locally; no live fetch. Streams layer dropped (endpoint failures — see QA.md).</footer>
+
+<script>
+const CLS_NAMES = {0:"Very high",1:"High",2:"Moderate",3:"Low"};
+const CLS_SHARES = {0:"6.0%",1:"7.4%",2:"8.5%",3:"78.0%"};
+const CLS_RGB = {"0":"214,69,55","1":"240,149,44","2":"245,214,66"};
+
+const map = new maplibregl.Map({
+  container:"map", style:{
+    version:8,
+    sources:{
+      base:{type:"raster",tiles:["../outputs/tiles/base/{z}/{x}/{y}.png"],tileSize:256,maxzoom:13},
+      classes:{type:"raster",tiles:["../outputs/tiles/classes/{z}/{x}/{y}.png"],tileSize:256,maxzoom:13},
+      scar:{type:"geojson",data:"data/scar.geojson"}
+    },
+    layers:[
+      {id:"bg",type:"background","paint":{"background-color":"#e9edf0"}},
+      {id:"base",type:"raster",source:"base"},
+      {id:"classes",type:"raster",source:"classes","paint":{"raster-opacity":0.85}},
+      {id:"scar-fill",type:"fill",source:"scar","paint":{"fill-color":"#c0392b","fill-opacity":0.10}},
+      {id:"scar-line",type:"line",source:"scar","paint":{"line-color":"#c0392b","line-width":2}}
+    ]
+  },
+  center:[-119.87,35.12], zoom:10.5,
+  minZoom:10,
+  maxBounds:[[-120.0688,34.9993],[-119.6750,35.2493]], maxBoundsViscosity:1.0
+});
+map.addControl(new maplibregl.NavigationControl());
+
+map.on("load",()=>{
+  document.getElementById("t-classes").onchange=e=>map.setLayoutProperty("classes","visibility",e.target.checked?"visible":"none");
+  document.getElementById("t-scar").onchange=e=>{
+    map.setLayoutProperty("scar-fill","visibility",e.target.checked?"visible":"none");
+    map.setLayoutProperty("scar-line","visibility",e.target.checked?"visible":"none");
+  };
+  initLookup();
+});
+
+// click lookup: lonlat -> UTM 11N pixel -> class_lookup.png RGBA
+let lookupImg=null, lookupCanvas=null, meta=null;
+async function initLookup(){
+  meta = await (await fetch("data/lookup_meta.json")).json();
+  lookupImg = new Image();
+  lookupImg.src = "../outputs/" + meta.lookup_png;
+  await lookupImg.decode();
+  lookupCanvas = document.createElement("canvas");
+  lookupCanvas.width = meta.width; lookupCanvas.height = meta.height;
+  lookupCanvas.getContext("2d").drawImage(lookupImg,0,0);
+}
+map.on("click", e=>{
+  if(!lookupCanvas) return;
+  const t = meta.transform; // [a,b,c,d,e,f] affine, 30 m cells
+  const [x,y] = proj4("EPSG:4326","EPSG:32611",[e.lngLat.lng,e.lngLat.lat]);
+  const px = Math.floor((x - t[2]) / t[0]);
+  const py = Math.floor((t[5] - y) / -t[4]);
+  if(px<0||py<0||px>=meta.width||py>=meta.height) return;
+  const d = lookupCanvas.getContext("2d").getImageData(px,py).data;
+  if(d[3]===0){ show(e,3); return; }
+  const key = d[0]+","+d[1]+","+d[2];
+  const cls = Object.keys(CLS_RGB).find(k=>CLS_RGB[k]===key);
+  show(e, cls!==undefined?+cls:3);
+});
+function show(e, cls){
+  const html = `<b>${CLS_NAMES[cls]}</b> susceptibility<br>Class share of study area: ${CLS_SHARES[cls]}`;
+  new maplibregl.Popup().setLngLat(e.lngLat).setHTML(html).addTo(map);
+}
+</script>
+</body>
+</html>

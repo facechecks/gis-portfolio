@@ -1,0 +1,4 @@
+# QA provenance stays local (large invalid/superseded artifacts)
+nondeliverables/
+__pycache__/
+*.pyc

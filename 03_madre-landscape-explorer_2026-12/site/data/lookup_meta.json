@@ -1,0 +1,1 @@
+{"crs": "EPSG:32611", "width": 1223, "height": 890, "transform": [30.0, 0.0, 219921.65320231573, 0.0, -30.0, 3903971.525028309], "classes": {"0": "Very high", "1": "High", "2": "Moderate", "3": "Low"}, "shares": {"0": "6.0%", "1": "7.4%", "2": "8.5%", "3": "78.0%"}, "lookup_png": "class_lookup.png"}
