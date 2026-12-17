@@ -32,3 +32,9 @@
   watch.py tested live — verdicts sensible (anchors BELOW T2 provisional,
   11136710 DRY, 11138500 expected NO DATA); KNOWN_GAP set prevents false
   exit-2; dead line removed. Toolbox: 429 trap + findings recorded.
+
+## 2026-12-17 (v1.0 local — automation complete)
+- run_watch.bat tested (rc 0); Windows Task Scheduler task "P04_flashflood_watch"
+  registered daily 07:00 (interactive logon mode).
+- .github/workflows/watch.yml staged (daily cron + artifact upload) — deploy HOLD.
+- STATUS -> v1.0 LOCAL COMPLETE.

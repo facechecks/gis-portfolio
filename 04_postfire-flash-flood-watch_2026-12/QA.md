@@ -22,3 +22,5 @@
 6. Report generated from stats JSON only (no hand-edited numbers). PASS
 7. watch.py live test (2026-12-17): exit 0; anchors BELOW T2 (1.54 / 0.05 cfs
    provisional, 1-day fresh); 11138500 NO DATA treated as expected (KNOWN_GAP). PASS
+8. Scheduling: bat run rc 0; schtasks query confirms task Ready, next run
+   2026-12-18 07:00. PASS (caveat: interactive-only logon mode)

@@ -4,8 +4,10 @@ Live-data axis: USGS Water Data OGC APIs (keyless) + Open-Meteo precipitation
 -> Gumbel exceedance stats vs historical record -> verdicts, alert flag,
 auto-generated report + map. Ties P01 (scar/susceptibility context).
 
-VERSION/STATUS: v0.1 LOCAL COMPLETE (2026-12-17). Deploy axis (GitHub Actions
-cron / Pages) HOLD with repo strategy; watch runner exists and is tested locally.
+VERSION/STATUS: v1.0 LOCAL COMPLETE (2026-12-17). Automation done locally:
+watch runner tested live, run_watch.bat works, Windows Task Scheduler entry
+'P04_flashflood_watch' daily 07:00 (interactive logon mode). GitHub Actions
+workflow staged (.github/workflows/watch.yml) — deploy HOLD with repo strategy.
 Fire anchor: Madre Fire, discovered 2025-07-02, 80,779 ac (CAL FIRE).
 
 GAGES (4 of 7 candidates; others dropped — verified no 00060 records):
@@ -23,6 +25,8 @@ FILES
   scripts/watch.py           LIVE runner: latest values vs quantiles ->
                              outputs/watch_status.json + watch_log.md;
                              exit 0 normal | 1 alert >=T2 | 2 fetch failure
+  scripts/run_watch.bat      wrapper (logs to outputs/watch_run.log)
+  .github/workflows/watch.yml staged Actions cron (deploy HOLD)
   outputs/raw/               cached inputs (reproducibility; ~12 MB, committed)
   nondeliverables/           probes (gitignored)
 
