@@ -57,3 +57,4 @@
   Alignment check: scar patches hug ridge crests/headwalls (main mass, upper-right
   and right-side patches all on visible relief) — no offset vs hillshade.
 - Scar restored to original alpha 0.2 (outline removed); hillshade stays 0.45.
+- Scar alpha settled at 0.45 (no outline); hillshade 0.45. Both layers equal weight, dots lead.

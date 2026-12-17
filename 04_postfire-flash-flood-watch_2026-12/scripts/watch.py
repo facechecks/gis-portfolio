@@ -90,7 +90,7 @@ try:
             if not g: continue
             polys=g["coordinates"] if g["type"]=="MultiPolygon" else [g["coordinates"]]
             for poly in polys:
-                xs,ys=zip(*poly[0]); ax.fill(xs,ys,color="#d73027",alpha=0.2,lw=0,zorder=2)
+                xs,ys=zip(*poly[0]); ax.fill(xs,ys,color="#d73027",alpha=0.45,lw=0,zorder=2)
     for r in rows:
         lon,lat=GAUGES[r["site"]]
         ax.scatter(lon,lat,s=160,c=COLORS.get(r["verdict"],"#7f7f7f"),edgecolors="black",linewidths=1.2,zorder=6)
