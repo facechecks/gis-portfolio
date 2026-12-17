@@ -38,3 +38,9 @@
   registered daily 07:00 (interactive logon mode).
 - .github/workflows/watch.yml staged (daily cron + artifact upload) — deploy HOLD.
 - STATUS -> v1.0 LOCAL COMPLETE.
+
+## 2026-12-17 (verdict map)
+- watch.py now re-renders outputs/status_map.png each run with verdict colors
+  (green <T2, orange >=T2, red >=T5, gray no value/data); graceful skip if
+  matplotlib missing. Workflow pip line -> matplotlib. Map QA passed (today:
+  anchors green, 11136710 gray DRY, 11138500 gray NO DATA).

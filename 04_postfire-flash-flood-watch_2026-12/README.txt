@@ -23,7 +23,8 @@ FILES
   scripts/exceedance.py      annual-max Gumbel stats -> outputs/exceedance_stats.json
   scripts/make_report.py     -> outputs/report.md + outputs/status_map.png
   scripts/watch.py           LIVE runner: latest values vs quantiles ->
-                             outputs/watch_status.json + watch_log.md;
+                             outputs/watch_status.json + watch_log.md +
+                             verdict-colored status_map.png (re-rendered each run);
                              exit 0 normal | 1 alert >=T2 | 2 fetch failure
   scripts/run_watch.bat      wrapper (logs to outputs/watch_run.log)
   .github/workflows/watch.yml staged Actions cron (deploy HOLD)

@@ -24,3 +24,5 @@
    provisional, 1-day fresh); 11138500 NO DATA treated as expected (KNOWN_GAP). PASS
 8. Scheduling: bat run rc 0; schtasks query confirms task Ready, next run
    2026-12-18 07:00. PASS (caveat: interactive-only logon mode)
+9. Verdict map: watch.py run re-rendered status_map.png; colors match verdicts;
+   title = date + normal/alert state. PASS (exit 0 preserved)

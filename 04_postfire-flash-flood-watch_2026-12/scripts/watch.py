@@ -67,5 +67,35 @@ with open(os.path.join(OUT,"watch_log.md"),"a") as f:
         f.write(f"- {r['site']} {r.get('name','')}: {r['verdict']}"
                 + (f" @ {v} cfs ({r['date']}, {r['approval']})" if v is not None else f" ({r.get('note','')})")
                 + (f" [stale {r['stale_days']}d]" if r.get("stale_days",0)>7 else "")+"\n")
+# verdict-colored status map (re-rendered each run; skipped gracefully if no matplotlib)
+try:
+    import matplotlib; matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    COLORS={"BELOW T2":"#2ca02c","ALERT >=T2":"#ff7f0e","ALERT >=T5":"#d62728",
+            "DRY/NO VALUE":"#7f7f7f","NO DATA":"#7f7f7f"}
+    fig,ax=plt.subplots(figsize=(10,8))
+    scar_path=os.path.join(ROOT,"..","01_madre-postfire-debris-flow_2026-12","madre_burnscar.json")
+    if os.path.exists(scar_path):
+        scar=json.load(open(scar_path))
+        for ft in scar["features"]:
+            g=ft.get("geometry")
+            if not g: continue
+            polys=g["coordinates"] if g["type"]=="MultiPolygon" else [g["coordinates"]]
+            for poly in polys:
+                xs,ys=zip(*poly[0]); ax.fill(xs,ys,color="#d73027",alpha=0.2,lw=0)
+    for r in rows:
+        lon,lat=GAUGES[r["site"]]
+        ax.scatter(lon,lat,s=100,c=COLORS.get(r["verdict"],"#7f7f7f"),edgecolors="k",zorder=5)
+        lab=f"{r['site']}\n{r['verdict']}" + (f"\n{r['value']} cfs" if r["value"] is not None else "")
+        ax.annotate(lab,(lon,lat),textcoords="offset points",xytext=(9,-6),fontsize=8)
+    ax.set_title(f"Flash-flood watch — {today.isoformat()}: {'ALERT' if alert else 'normal'}\n"
+                 "green below T2 | orange >=T2 | red >=T5 | gray no value / no data")
+    ax.set_xlabel("lon"); ax.set_ylabel("lat")
+    fig.savefig(os.path.join(OUT,"status_map.png"),dpi=140,bbox_inches="tight")
+    plt.close(fig)
+    print(f"map -> outputs/status_map.png")
+except Exception as e:
+    print(f"map render skipped: {e}")
+
 print(json.dumps(status,indent=1))
 sys.exit(2 if error else (1 if alert else 0))
