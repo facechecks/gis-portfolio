@@ -79,7 +79,7 @@ try:
     if os.path.exists(bm_path):
         try:
             bm_meta=json.load(open(os.path.join(OUT,"basemap_meta.json")))
-            ax.imshow(plt.imread(bm_path),extent=bm_meta["extent"],alpha=0.22,zorder=0)
+            ax.imshow(plt.imread(bm_path),extent=bm_meta["extent"],alpha=0.35,zorder=0)
         except Exception:
             pass
     scar_path=os.path.join(ROOT,"..","01_madre-postfire-debris-flow_2026-12","madre_burnscar.json")

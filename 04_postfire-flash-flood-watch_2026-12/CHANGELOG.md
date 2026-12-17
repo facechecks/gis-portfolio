@@ -52,3 +52,4 @@
   scar fill alpha 0.20 -> 0.35; dots s=100 -> 160 with black edge — scar and
   gauges stay dominant. Bug caught by visual QA: extent stored [w,s,e,n],
   matplotlib needs [left,right,bottom,top] -> stretched axes; fixed, re-QA passed.
+- Basemap alpha 0.22 -> 0.35 (user: terrain context a touch stronger; scar/dots still dominant).
