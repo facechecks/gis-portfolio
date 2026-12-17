@@ -14,4 +14,9 @@ jobs:
       - run: pip install matplotlib
       - run: python scripts/watch.py
       - uses: actions/upload-artifact@v4
-        with: {name: watch-status, path: outputs/watch_status.json}
+        with:
+          name: watch-status
+          path: |
+            outputs/watch_status.json
+            outputs/status_map.png
+            outputs/watch_log.md
