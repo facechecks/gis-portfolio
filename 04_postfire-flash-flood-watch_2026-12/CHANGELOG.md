@@ -14,3 +14,15 @@
 ## 2026-12-17 (consolidation)
 - Duplicate scaffold folder removed; canonical folder is 04_postfire-flash-flood-watch_2026-12
   (user-created name wins; toolboxes updated to match).
+
+## 2026-12-17 (v0.1 local)
+- Gauge selection: 4 of 7 candidates kept (11136800, 11136600 anchors; 11136710
+  secondary; 11138500 historical-only). 11139000/11139350/11136650 dropped:
+  no 00060 records (verified per-site scans).
+- Caches: outputs/raw daily discharge 2005-2026 (4 gages) + Open-Meteo
+  precip 1950-2026 (4 centroids). Scripts: cache_daily.py, cache_precip.py.
+- Analysis: exceedance.py -> outputs/exceedance_stats.json (Gumbel annual-max
+  quantiles T2/T5/T10/T25/T50, latest-state flags, precip 24h/72h extremes).
+- Deliverables: outputs/report.md + outputs/status_map.png (make_report.py).
+- QA: map visual check passed; gap/qualifier scan documented (11138500 607-day
+  gap; 11136710 DRY nulls excluded from stats).

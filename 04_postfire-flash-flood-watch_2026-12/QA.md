@@ -9,3 +9,14 @@
 4. Report/map QA — visual eyeball; numbers in report == stats computed here.
 5. Provenance — every cached file lists source + fetch timestamp; no live
    fetch at render time.
+
+## v0.1 checks (2026-12-17)
+1. Endpoints live keyless: USGS OGC daily items (bbox+datetime) 200; statistic_id
+   trap found+fixed (00003 = measured, not 00000). PASS
+2. Cache integrity: per-gage gap scan; 11136800/11136600 unbroken to 2026-12-16;
+   11138500 607-day gap + record ends 2026-02-26 (documented, gage demoted). PASS
+3. Qualifier handling: DRY/ZEROFLOW nulls excluded (never zero-filled). PASS
+4. Stats sanity: quantile magnitudes plausible vs known AR peaks (Cuyama T10
+   ~3,562 cfs); latest state below T2 consistent with Dec 2026 recession. PASS
+5. Map visual: scar + 4 gages, status colors/labels legible. PASS
+6. Report generated from stats JSON only (no hand-edited numbers). PASS

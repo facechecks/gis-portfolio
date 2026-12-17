@@ -18,3 +18,7 @@ FILES (planned; fill as built)
 
 RUN
   (fill once pipeline built — exact commands, reproducible from cached inputs)
+
+STATUS (2026-12-17): v0.1 LOCAL COMPLETE — gauge selection, caches,
+exceedance stats, report.md + status_map.png. Deploy axis (GitHub Actions cron)
+HOLD with repo strategy.
