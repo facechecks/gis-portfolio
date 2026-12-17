@@ -53,3 +53,6 @@
   gauges stay dominant. Bug caught by visual QA: extent stored [w,s,e,n],
   matplotlib needs [left,right,bottom,top] -> stretched axes; fixed, re-QA passed.
 - Basemap alpha 0.22 -> 0.35 (user: terrain context a touch stronger; scar/dots still dominant).
+- Basemap alpha 0.35 -> 0.45; scar gets thin dark outline for boundary legibility.
+  Alignment check: scar patches hug ridge crests/headwalls (main mass, upper-right
+  and right-side patches all on visible relief) — no offset vs hillshade.

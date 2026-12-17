@@ -79,7 +79,7 @@ try:
     if os.path.exists(bm_path):
         try:
             bm_meta=json.load(open(os.path.join(OUT,"basemap_meta.json")))
-            ax.imshow(plt.imread(bm_path),extent=bm_meta["extent"],alpha=0.35,zorder=0)
+            ax.imshow(plt.imread(bm_path),extent=bm_meta["extent"],alpha=0.45,zorder=0)
         except Exception:
             pass
     scar_path=os.path.join(ROOT,"..","01_madre-postfire-debris-flow_2026-12","madre_burnscar.json")
@@ -90,7 +90,7 @@ try:
             if not g: continue
             polys=g["coordinates"] if g["type"]=="MultiPolygon" else [g["coordinates"]]
             for poly in polys:
-                xs,ys=zip(*poly[0]); ax.fill(xs,ys,color="#d73027",alpha=0.35,lw=0,zorder=2)
+                xs,ys=zip(*poly[0]); ax.fill(xs,ys,color="#d73027",alpha=0.35,lw=0.6,edgecolor="#8b1a10",zorder=2)
     for r in rows:
         lon,lat=GAUGES[r["site"]]
         ax.scatter(lon,lat,s=160,c=COLORS.get(r["verdict"],"#7f7f7f"),edgecolors="black",linewidths=1.2,zorder=6)
