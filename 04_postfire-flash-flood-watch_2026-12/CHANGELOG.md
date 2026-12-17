@@ -58,3 +58,4 @@
   and right-side patches all on visible relief) — no offset vs hillshade.
 - Scar restored to original alpha 0.2 (outline removed); hillshade stays 0.45.
 - Scar alpha settled at 0.45 (no outline); hillshade 0.45. Both layers equal weight, dots lead.
+- Title gains a definition line: T2/T5 = flow exceeded on avg every 2/5 years (per-gage Gumbel fit).

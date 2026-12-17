@@ -97,7 +97,8 @@ try:
         lab=f"{r['site']}\n{r['verdict']}" + (f"\n{r['value']} cfs" if r["value"] is not None else "")
         ax.annotate(lab,(lon,lat),textcoords="offset points",xytext=(9,-6),fontsize=8)
     ax.set_title(f"Flash-flood watch — {today.isoformat()}: {'ALERT' if alert else 'normal'}\n"
-                 "green below T2 | orange >=T2 | red >=T5 | gray no value / no data")
+                 "green below T2 | orange >=T2 | red >=T5 | gray no value / no data\n"
+                 "T2/T5 = flow exceeded on average every 2/5 years (per-gage Gumbel fit; values in report.md)")
     ax.set_xlabel("lon"); ax.set_ylabel("lat")
     fig.savefig(os.path.join(OUT,"status_map.png"),dpi=140,bbox_inches="tight")
     plt.close(fig)
