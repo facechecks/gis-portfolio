@@ -40,3 +40,11 @@ record results as executed.
 Residual risk: interactive behavior (toggles, popup) verified by code review +
 Python simulation, not headless click tests; swiftshader background-layer
 quirk is environment-specific (real browsers paint the style background).
+8. Deep-zoom tile alignment — PASS: z12 2x2 composite over the scar core
+   (PIL paste base+classes) shows classes snapped to ridges/headwalls, no
+   seams. (Headless hash-zoom did not apply in swiftshader screenshots; the
+   composite substitutes for a browser zoom test.) qa_tiles probes moved to
+   nondeliverables/qa_tiles_probes.
+FINAL SWEEP (2026-12-17): no TODOs/placeholders left; README/CHANGELOG/QA/
+toolbox consistent; outputs = class_lookup, presentable_map (hero), tiles,
+streams_nhd (provenance); site = index.html + data. No open bugs known.
