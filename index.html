@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIS Portfolio</title>
+<style>
+  body{font-family:system-ui,Segoe UI,sans-serif;margin:0;background:#e9edf0;color:#222}
+  main{max-width:860px;margin:0 auto;padding:32px 20px}
+  h1{margin:0 0 6px}
+  p.sub{color:#555;margin:0 0 24px}
+  .card{background:#fff;border-radius:10px;box-shadow:0 1px 5px rgba(0,0,0,.15);padding:14px 18px;margin:12px 0}
+  .card h2{margin:0 0 4px;font-size:17px}
+  .card a{color:#1a6fb0;text-decoration:none;font-weight:600}
+  .status{font-size:12px;color:#666;margin-left:8px}
+  .live{color:#1d7a3d}
+</style>
+</head>
+<body>
+<main>
+  <h1>GIS Portfolio</h1>
+  <p class="sub">Raw data &rarr; reproducible analysis &rarr; browsable product. Six projects; scripts, QA logs, and limitations travel with each deliverable.</p>
+
+  <div class="card">
+    <h2><a href="01_madre-postfire-debris-flow_2026-12/outputs/writeup.md">1 — Madre post-fire debris-flow susceptibility</a><span class="status">complete</span></h2>
+    30 m SHALSTAB factor-of-safety pipeline: D8 routing, TWI-modulated pore pressure, fire-reduced cohesion. Susceptibility map + high-class scar GeoJSON for field crews.
+  </div>
+
+  <div class="card">
+    <h2><a href="02_sacramento-subsidence_2026-12/outputs/writeup.md">2 — Sacramento subsidence</a><span class="status">complete</span></h2>
+    Interferometric subsidence analysis with SQL-served tables and QA loop.
+  </div>
+
+  <div class="card">
+    <h2><a href="03_madre-landscape-explorer_2026-12/site/index.html">3 — Madre Landscape Explorer</a><span class="status live">live map</span></h2>
+    Interactive web GIS: hillshade + susceptibility classes + mapped scar; click-for-class popups. Local tiles, MapLibre GL JS, no tile server.
+  </div>
+
+  <div class="card"><h2>4–6</h2><span class="status">planned</span> — each differentiated to widen the GIS skill range (see toolbox game plan).</div>
+</main>
+</body>
+</html>
