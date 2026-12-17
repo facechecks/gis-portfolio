@@ -48,3 +48,7 @@ quirk is environment-specific (real browsers paint the style background).
 FINAL SWEEP (2026-12-17): no TODOs/placeholders left; README/CHANGELOG/QA/
 toolbox consistent; outputs = class_lookup, presentable_map (hero), tiles,
 streams_nhd (provenance); site = index.html + data. No open bugs known.
+9. Ultrawide void — user saw black margins on localhost (cached pre-fix HTML +
+   ring-3 too narrow for wide viewports). Ring widened to 6 (1344 filler);
+   2560x1080 headless corners clean. Tilt is inherent UTM-vs-Mercator
+   convergence (~2 deg), same in all screenshots; not a defect.

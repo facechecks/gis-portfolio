@@ -31,3 +31,7 @@
   maxBounds/minZoom clamp (QA.md #7).
 - Headless Edge screenshots (nondeliverables/qa_app_view1-5.png): terrain +
   classes align, panels/legend/footer render, view fills viewport. PASS.
+
+## 2026-12-17 (post-sweep fix)
+- Filler ring 3 -> 6 tiles after user-reported black margins on ultrawide
+  viewports (plus stale cached HTML); ultrawide headless QA corners clean.
