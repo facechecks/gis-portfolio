@@ -20,3 +20,5 @@
    ~3,562 cfs); latest state below T2 consistent with Dec 2026 recession. PASS
 5. Map visual: scar + 4 gages, status colors/labels legible. PASS
 6. Report generated from stats JSON only (no hand-edited numbers). PASS
+7. watch.py live test (2026-12-17): exit 0; anchors BELOW T2 (1.54 / 0.05 cfs
+   provisional, 1-day fresh); 11138500 NO DATA treated as expected (KNOWN_GAP). PASS

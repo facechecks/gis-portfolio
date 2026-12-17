@@ -26,3 +26,9 @@
 - Deliverables: outputs/report.md + outputs/status_map.png (make_report.py).
 - QA: map visual check passed; gap/qualifier scan documented (11138500 607-day
   gap; 11136710 DRY nulls excluded from stats).
+
+## 2026-12-17 (audit + runner test)
+- Audit: README rewritten to match reality (v0.1, actual scripts/gages);
+  watch.py tested live — verdicts sensible (anchors BELOW T2 provisional,
+  11136710 DRY, 11138500 expected NO DATA); KNOWN_GAP set prevents false
+  exit-2; dead line removed. Toolbox: 429 trap + findings recorded.
