@@ -127,17 +127,18 @@ def main():
                 made["classes"] += 1
     print("built:", made)
 
-    # filler ring: solid-color tiles 3 beyond the extent, so maxBounds-clamped
-    # views never show void canvas (headless swiftshader ignores the style
-    # background layer — canvas stays opaque black; filler tiles are the fix).
+    # filler ring: solid-color tiles 6 beyond the extent, so maxBounds-clamped
+    # views never show void canvas even on ultrawide viewports (headless
+    # swiftshader ignores the style background layer — canvas stays opaque
+    # black; filler tiles are the fix). Ring 3 left ultrawide edges in void.
     fill = {"base": (233, 237, 240), "classes": (0, 0, 0, 0)}
     nfill = 0
     for z in ZOOMS:
         n = 2.0 ** z
-        fx0 = max(0, int((w4326 + 180) / 360 * n) - 3)
-        fx1 = min(n - 1, int((e4326 + 180) / 360 * n) + 3)
-        fy0 = max(0, ytile(n4326) - 3)
-        fy1 = min(n - 1, ytile(s4326) + 3)
+        fx0 = max(0, int((w4326 + 180) / 360 * n) - 6)
+        fx1 = min(n - 1, int((e4326 + 180) / 360 * n) + 6)
+        fy0 = max(0, ytile(n4326) - 6)
+        fy1 = min(n - 1, ytile(s4326) + 6)
         for y in range(fy0, fy1 + 1):
             for x in range(fx0, fx1 + 1):
                 for layer, col in fill.items():
