@@ -52,3 +52,6 @@ streams_nhd (provenance); site = index.html + data. No open bugs known.
    ring-3 too narrow for wide viewports). Ring widened to 6 (1344 filler);
    2560x1080 headless corners clean. Tilt is inherent UTM-vs-Mercator
    convergence (~2 deg), same in all screenshots; not a defect.
+
+10. Basemap context (2026-12-17) — PASS: headless Edge screenshot shows
+    regional hillshade outside the extent, P01 layers dominant inside it.

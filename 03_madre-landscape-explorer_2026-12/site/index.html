@@ -47,12 +47,14 @@ const map = new maplibregl.Map({
   container:"map", style:{
     version:8,
     sources:{
+      basemap:{type:"raster",tiles:["https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:13},
       base:{type:"raster",tiles:["../outputs/tiles/base/{z}/{x}/{y}.png"],tileSize:256,maxzoom:13},
       classes:{type:"raster",tiles:["../outputs/tiles/classes/{z}/{x}/{y}.png"],tileSize:256,maxzoom:13},
       scar:{type:"geojson",data:"data/scar.geojson"}
     },
     layers:[
       {id:"bg",type:"background","paint":{"background-color":"#e9edf0"}},
+      {id:"basemap",type:"raster",source:"basemap","paint":{"raster-opacity":0.35}},
       {id:"base",type:"raster",source:"base"},
       {id:"classes",type:"raster",source:"classes","paint":{"raster-opacity":0.85}},
       {id:"scar-fill",type:"fill",source:"scar","paint":{"fill-color":"#c0392b","fill-opacity":0.10}},

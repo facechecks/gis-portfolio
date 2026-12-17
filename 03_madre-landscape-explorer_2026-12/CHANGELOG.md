@@ -35,3 +35,9 @@
 ## 2026-12-17 (post-sweep fix)
 - Filler ring 3 -> 6 tiles after user-reported black margins on ultrawide
   viewports (plus stale cached HTML); ultrawide headless QA corners clean.
+
+## 2026-12-17 — regional basemap context
+- index.html: Esri World Hillshade source under base at raster-opacity 0.35 —
+  real terrain context beyond the P01 extent (previously void-filler only).
+- Headless Edge screenshot QA passed: regional terrain fills viewport outside
+  extent; classes/scar remain dominant in color.

@@ -54,3 +54,117 @@
   }
  ]
 }
+^C^C^Cmap -> outputs/status_map.png
+{
+ "generated": "2026-12-17",
+ "alert": false,
+ "fetch_error": false,
+ "gages": [
+  {
+   "site": "11136800",
+   "name": "Cuyama R bl Buckhorn Cyn",
+   "verdict": "BELOW T2",
+   "value": 1.54,
+   "date": "2026-12-16",
+   "approval": "Provisional",
+   "qualifiers": [],
+   "T2": 1269.0,
+   "T5": 2649.0,
+   "stale_days": 1,
+   "note": ""
+  },
+  {
+   "site": "11136710",
+   "name": "Cuyama R nr New Cuyama",
+   "verdict": "DRY/NO VALUE",
+   "value": null,
+   "date": "2026-12-16",
+   "approval": "Provisional",
+   "qualifiers": [
+    "DRY",
+    "ESTIMATED"
+   ],
+   "T2": 1080.0,
+   "T5": 2042.0,
+   "stale_days": 1,
+   "note": "qualifier=['DRY', 'ESTIMATED']"
+  },
+  {
+   "site": "11138500",
+   "verdict": "NO DATA",
+   "value": null,
+   "date": null,
+   "note": "no 00060/00003 records in last 30 days"
+  },
+  {
+   "site": "11136600",
+   "name": "Santa Barbara Cyn nr Ventucopa",
+   "verdict": "BELOW T2",
+   "value": 0.05,
+   "date": "2026-12-16",
+   "approval": "Provisional",
+   "qualifiers": [],
+   "T2": 191.0,
+   "T5": 383.0,
+   "stale_days": 1,
+   "note": ""
+  }
+ ]
+}
+map -> outputs/status_map.png
+{
+ "generated": "2026-12-17",
+ "alert": false,
+ "fetch_error": false,
+ "gages": [
+  {
+   "site": "11136800",
+   "name": "Cuyama R bl Buckhorn Cyn",
+   "verdict": "BELOW T2",
+   "value": 1.54,
+   "date": "2026-12-16",
+   "approval": "Provisional",
+   "qualifiers": [],
+   "T2": 1269.0,
+   "T5": 2649.0,
+   "stale_days": 1,
+   "note": ""
+  },
+  {
+   "site": "11136710",
+   "name": "Cuyama R nr New Cuyama",
+   "verdict": "DRY/NO VALUE",
+   "value": null,
+   "date": "2026-12-16",
+   "approval": "Provisional",
+   "qualifiers": [
+    "DRY",
+    "ESTIMATED"
+   ],
+   "T2": 1080.0,
+   "T5": 2042.0,
+   "stale_days": 1,
+   "note": "qualifier=['DRY', 'ESTIMATED']"
+  },
+  {
+   "site": "11138500",
+   "verdict": "NO DATA",
+   "value": null,
+   "date": null,
+   "note": "no 00060/00003 records in last 30 days"
+  },
+  {
+   "site": "11136600",
+   "name": "Santa Barbara Cyn nr Ventucopa",
+   "verdict": "BELOW T2",
+   "value": 0.05,
+   "date": "2026-12-16",
+   "approval": "Provisional",
+   "qualifiers": [],
+   "T2": 191.0,
+   "T5": 383.0,
+   "stale_days": 1,
+   "note": ""
+  }
+ ]
+}

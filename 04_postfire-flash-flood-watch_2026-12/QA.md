@@ -26,3 +26,7 @@
    2026-12-18 07:00. PASS (caveat: interactive-only logon mode)
 9. Verdict map: watch.py run re-rendered status_map.png; colors match verdicts;
    title = date + normal/alert state. PASS (exit 0 preserved)
+
+10. Basemap context (2026-12-17) — PASS after extent-order fix: muted terrain
+    background, scar (alpha 0.35) and verdict dots (s=160) dominant; axes and
+    verdict colors correct.

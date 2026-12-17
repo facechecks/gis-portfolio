@@ -74,6 +74,14 @@ try:
     COLORS={"BELOW T2":"#2ca02c","ALERT >=T2":"#ff7f0e","ALERT >=T5":"#d62728",
             "DRY/NO VALUE":"#7f7f7f","NO DATA":"#7f7f7f"}
     fig,ax=plt.subplots(figsize=(10,8))
+    # regional basemap (background noise): muted hillshade under everything
+    bm_path=os.path.join(OUT,"basemap.png")
+    if os.path.exists(bm_path):
+        try:
+            bm_meta=json.load(open(os.path.join(OUT,"basemap_meta.json")))
+            ax.imshow(plt.imread(bm_path),extent=bm_meta["extent"],alpha=0.22,zorder=0)
+        except Exception:
+            pass
     scar_path=os.path.join(ROOT,"..","01_madre-postfire-debris-flow_2026-12","madre_burnscar.json")
     if os.path.exists(scar_path):
         scar=json.load(open(scar_path))
@@ -82,10 +90,10 @@ try:
             if not g: continue
             polys=g["coordinates"] if g["type"]=="MultiPolygon" else [g["coordinates"]]
             for poly in polys:
-                xs,ys=zip(*poly[0]); ax.fill(xs,ys,color="#d73027",alpha=0.2,lw=0)
+                xs,ys=zip(*poly[0]); ax.fill(xs,ys,color="#d73027",alpha=0.35,lw=0,zorder=2)
     for r in rows:
         lon,lat=GAUGES[r["site"]]
-        ax.scatter(lon,lat,s=100,c=COLORS.get(r["verdict"],"#7f7f7f"),edgecolors="k",zorder=5)
+        ax.scatter(lon,lat,s=160,c=COLORS.get(r["verdict"],"#7f7f7f"),edgecolors="black",linewidths=1.2,zorder=6)
         lab=f"{r['site']}\n{r['verdict']}" + (f"\n{r['value']} cfs" if r["value"] is not None else "")
         ax.annotate(lab,(lon,lat),textcoords="offset points",xytext=(9,-6),fontsize=8)
     ax.set_title(f"Flash-flood watch — {today.isoformat()}: {'ALERT' if alert else 'normal'}\n"

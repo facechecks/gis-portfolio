@@ -44,3 +44,11 @@
   (green <T2, orange >=T2, red >=T5, gray no value/data); graceful skip if
   matplotlib missing. Workflow pip line -> matplotlib. Map QA passed (today:
   anchors green, 11136710 gray DRY, 11138500 gray NO DATA).
+
+## 2026-12-17 — regional basemap context
+- scripts/cache_basemap.py: caches Esri World Hillshade z10 mosaic (30 tiles)
+  -> outputs/basemap.png + basemap_meta.json (cached-input rule).
+- watch.py: basemap under everything at alpha 0.22 ("background noise");
+  scar fill alpha 0.20 -> 0.35; dots s=100 -> 160 with black edge — scar and
+  gauges stay dominant. Bug caught by visual QA: extent stored [w,s,e,n],
+  matplotlib needs [left,right,bottom,top] -> stretched axes; fixed, re-QA passed.
