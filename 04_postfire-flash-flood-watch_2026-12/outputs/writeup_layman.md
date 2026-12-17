@@ -1,0 +1,28 @@
+# Post-fire Flash-flood Watch — plain-language summary
+
+**The story in one paragraph.** After a big fire, the next hard rain can send
+sudden floods down creeks that never ran that hard before — the burned ground
+sheds water instead of soaking it up. This project builds a watch that answers
+"is that happening right now?" automatically: it pulls live streamflow from US
+gs gauges in the fire-affected watersheds, compares each reading against the
+biggest flows ever recorded there (statistically fitted thresholds), and
+writes out a verdict — normal or alert — with a color-coded map, every day,
+with nobody watching. The interesting findings were about the data itself:
+one gauge had been offline for the entire post-fire period (the answer for
+that basin is largely unobserved, and the report says so), and dry days were
+kept out of the flood statistics so a dry year never masquerades as a safe
+zero. The watch runs on a schedule — locally every morning, and in the cloud
+once the project is published.
+
+- Problem: post-fire flash floods arrive without warning; no live-data signal in the portfolio.
+- What it does: fetches live USGS gauge data (4 gages, keyless APIs), fits
+  historical flood thresholds (Gumbel quantiles), compares today's flow,
+  outputs verdict + map + log automatically.
+- Context: ties to the Madre Fire (80,779 ac, July 2025) and Project 01's
+  susceptibility map — P01 says where the ground is weak; this says whether
+  the streams are responding.
+- Automation: daily schedule (Windows task locally; GitHub Actions staged for
+  the cloud), exit codes so any scheduler can react to an alert.
+- Current state: quiet — all four gages well below thresholds.
+- Honest limits: short records at some gauges, thresholds indicative not
+  official, one basin effectively unobserved since the fire.
