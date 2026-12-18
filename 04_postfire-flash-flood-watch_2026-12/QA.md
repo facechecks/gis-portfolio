@@ -36,3 +36,4 @@
 - Layout polish QA 2026-12-17: panel text height ≈ map height (visually verified); panel clear of suptitle; no wrapping of the longest lines at fontsize 9 within 0.30 fig-width.
 - Squeeze QA 2026-12-17: panel pieces = 3 text lines + 1 blank; tighter leading; panel clear of suptitle; verified in screenshot.
 - Expansion QA 2026-12-17: map top clear of suptitle (gap ~0.02 fig); panel top aligned to map top; no wrapping at fontsize 8.5 within 0.28 fig-width; exit 0.
+- Red/green annotation QA 2026-12-17: map sized up (0.70 fig-width, full height); inter-block gaps removed (single separator, leading 1.5); figure narrowed to 11x8 for less right-side white space; render verified against user's annotated screenshot; committed 9d74ce0.
