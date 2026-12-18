@@ -90,3 +90,7 @@
   ticks; fixed with the reverse transformer. (b) per-fragment outlines (189 polys) at
   lw 0.4 drowned the 20 m class colors — fixed: dissolved perimeter only, lw 0.3.
 - Toolboxes (p05 + portfolio) updated with the multi-panel map audit checklist.
+- Post-commit consistency sweep (2026-12-17): git tree clean; writeup numbers match stats
+  JSONs (73.3 / 0.279->0.295 / per-tile / dNBR 0.15 / 0.03% / aspect 78-70 / offset 0.068);
+  all figures fresh vs scripts; presentable_map in sync with ndvi_maps (md5); README file
+  list complete; scar count 189, rasters 111+58, inventory 857 all verified. No defects.
