@@ -101,3 +101,11 @@ figure eyeballed via view_image (QA.md §7).
   screen depth — discrepancies expected, used as sanity only.
 - `cumulative_ft` is an extreme (min) vertex value; `rate` is a mean — both
   reported so neither statistic is over-read.
+
+## NOTE (deferred — revisit later)
+- Portfolio cross-reference idea, not yet applied: a two-line tie between this
+  study and the Madre chain (P01/P04/P05) — same question ("where is the ground
+  weak?"), different mechanism and timescale (slow compaction behind levees vs
+  rapid post-fire failure on steep slopes). Would make the portfolio's
+  depth+breath structure read as planned. Deferred by user 2026-12-17; apply
+  when the monorepo/repo-assembly pass happens.
