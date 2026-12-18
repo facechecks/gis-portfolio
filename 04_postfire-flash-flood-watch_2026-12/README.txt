@@ -4,7 +4,12 @@ Live-data axis: USGS Water Data OGC APIs (keyless) + Open-Meteo precipitation
 -> Gumbel exceedance stats vs historical record -> verdicts, alert flag,
 auto-generated report + map. Ties P01 (scar/susceptibility context).
 
-VERSION/STATUS: v1.0 LOCAL COMPLETE (2026-12-17). Automation done locally:
+VERSION/STATUS: v1.4 LOCAL COMPLETE (2026-12-17). Hybrids documented: rain
+thresholds hybrid (fire-specific 1h + Cannon regional 6/24h, section below);
+status map layout finalized (full-height map + wrapped soil panel). Version
+history: v1.0 local automation -> v1.1 rain trigger layer -> v1.2 hybrid
+thresholds -> v1.3 map/soil panel -> v1.4 layout + provenance audit. Automation
+done locally:
 watch runner tested live, run_watch.bat works, Windows Task Scheduler entry
 'P04_flashflood_watch' daily 07:00 (interactive logon mode). GitHub Actions
 workflow staged (.github/workflows/watch.yml) — deploy HOLD with repo strategy.
