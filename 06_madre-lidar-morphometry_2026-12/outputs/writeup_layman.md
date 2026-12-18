@@ -24,9 +24,10 @@ meter-scale 3D map of the surface.
   are the solid product.
 - We could only "read the shape" of the terrain (where ridges bend and
   hollows concentrate water) reliably in the steepest zone; elsewhere the
-  laser jitter drowns the fine detail at 1-meter resolution. Smoothing the map
-  to 3 meters recovers a real signal in the steepest zone — the kind of
-  curvature that marks where a headscarp is concentrated.
+  laser jitter drowns the fine detail at 1-meter resolution. The real
+  curvature signature in the steepest zone is real but weak (about 1.8x the
+  measured noise floor at 1-meter scale, at floor level after smoothing) —
+  reading headscarp shape needs close-up local analysis, not area averages.
 
 **Bottom line**: the terrain is steep exactly where the hazard maps say, the
 laser maps are precise enough to prove nothing moved detectably between 2018

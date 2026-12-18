@@ -31,9 +31,12 @@
   zero-crossing at crest row ±1, known-σ case measures curvature noise floor).
 - Noise corroboration: per-DEM residual-vs-smoothed noise 0.21–0.29 m matches diff-DEM
   std 0.21–0.23 m → difference noise is measurement precision, not geolocation error.
-- Honest scale-space result: at native 1 m curvature is noise-dominated except A_2018;
-  after 3 m smoothing only A_2018 clearly exceeds the measured floor (~4×). Headscarp
-  curvature claims must cite the floor (curv_stats.json), not raw 1 m values.
+- Honest scale-space result (CORRECTED 2026-12-18 after np.roll wrap bug fix): A_2018 raw
+  mean|profile curvature| 53.7 vs ~30.6 scaled floor mean (~1.8× — real signal); after
+  3 m smoothing it sits AT the floor (3.04 vs 2.93) — curvature signal is real but weak;
+  areal means are too coarse for headscarp-scale features, which need local analysis.
+  The earlier "~4× floor smoothed" claim was inflated by border wrap contamination.
+  Headscarp curvature claims must cite the floor (curv_stats.json), not raw 1 m values.
 - Presentation figure QA'd (p06_presentation.png: DEM, slope, smoothed curvature,
   difference DEM, curvature-vs-floor chart, diff histogram — all panels read correctly).
 - Writeup pair done (technical + layman). No pending items; STATUS COMPLETE (v0.3).

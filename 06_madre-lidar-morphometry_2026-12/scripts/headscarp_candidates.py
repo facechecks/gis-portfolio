@@ -14,7 +14,7 @@ from shapely import union_all
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P01 = r"C:/Users/user/OneDrive/Desktop/AI Projects/01_madre-postfire-debris-flow_2026-12"
-SCAR = P01 + "/madre_burnscar.json"
+SCAR = ROOT + "/outputs/raw/madre_burnscar.json"  # cached copy (reproducibility rule)
 SLOPE_T = 30.0          # deg threshold for candidate steep ground
 MIN_AREA_KM2 = 0.15     # contiguous-zone minimum (~170 px at 30 m)
 SEP_KM = 4.0            # min centroid separation for picked clusters

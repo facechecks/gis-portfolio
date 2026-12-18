@@ -41,10 +41,12 @@ DEM detect topographic change?
   B mean +0.004 m / std 0.213 m -> no detectable topographic change at 1 m.
   The per-DEM noise estimates (0.21-0.29 m) match, so the difference noise is
   measurement precision, not geolocation error.
-- Curvature scale-space: at native 1 m, curvature is noise-dominated except in
-  A_2018 (mean |profile curvature| 63 vs ~36 scaled floor). After 3 m
-  smoothing, A_2018 retains ~4x floor (13.9) — a real headscarp-scale curvature
-  signal; B and C sit near their floors. Claims must cite the measured floor.
+- Curvature scale-space (post wrap-bug fix): A_2018 raw mean |profile
+  curvature| 53.7 vs ~30.6 scaled floor mean (~1.8× — real signal); after
+  3 m smoothing it sits at the floor (3.04 vs 2.93). Curvature signal is real
+  but weak; areal means are too coarse for headscarp-scale features, which
+  need local analysis. B/C sit near their floors. Claims cite the measured
+  floor (curv_stats.json), never raw 1 m values.
 
 ## Limitations (honest)
 - Epoch overlap is small (0.145 km2 A / 0.327 km2 B) because the 2018 and

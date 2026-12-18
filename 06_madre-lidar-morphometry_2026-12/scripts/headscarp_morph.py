@@ -27,14 +27,17 @@ DEM = os.path.join(ROOT, "outputs", "dems")
 MORPH = os.path.join(ROOT, "outputs", "morph")
 
 def derivatives(z):
-    """Central-difference 1st/2nd derivatives on a 1 m grid (h=1)."""
+    """Central-difference 1st/2nd derivatives on a 1 m grid (h=1).
+    Edge-padded (mode='edge'), NOT np.roll: roll wraps the array and
+    contaminates border rows with opposite-side pixels (bug fixed 2026-12-18)."""
     h = 1.0
-    zx = (np.roll(z, -1, axis=1) - np.roll(z, 1, axis=1)) / (2 * h)
-    zy = (np.roll(z, -1, axis=0) - np.roll(z, 1, axis=0)) / (2 * h)
-    zxx = (np.roll(z, -2, axis=1) - 2 * z + np.roll(z, 2, axis=1)) / (4 * h * h)
-    zyy = (np.roll(z, -2, axis=0) - 2 * z + np.roll(z, 2, axis=0)) / (4 * h * h)
-    zxy = (np.roll(np.roll(z, -1, axis=0), -1, axis=1) - np.roll(np.roll(z, -1, axis=0), 1, axis=1)
-           - np.roll(np.roll(z, 1, axis=0), -1, axis=1) + np.roll(np.roll(z, 1, axis=0), 1, axis=1)) / (4 * h * h)
+    zp = np.pad(z, 2, mode="edge")
+    zc = zp[2:-2, 2:-2]
+    zx = (zp[2:-2, 3:-1] - zp[2:-2, 1:-3]) / (2 * h)
+    zy = (zp[3:-1, 2:-2] - zp[1:-3, 2:-2]) / (2 * h)
+    zxx = (zp[2:-2, 4:] - 2 * zc + zp[2:-2, :-4]) / (4 * h * h)
+    zyy = (zp[4:, 2:-2] - 2 * zc + zp[:-4, 2:-2]) / (4 * h * h)
+    zxy = (zp[3:-1, 3:-1] - zp[3:-1, 1:-3] - zp[1:-3, 3:-1] + zp[1:-3, 1:-3]) / (4 * h * h)
     return zx, zy, zxx, zyy, zxy
 
 def curvatures(z):

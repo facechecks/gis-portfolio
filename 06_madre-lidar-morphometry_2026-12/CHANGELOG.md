@@ -44,3 +44,14 @@
   (mean 0.004, std 0.213). Visually QA'd. outputs/writeup.md (technical: question/
   data/method/results/limitations/files) + writeup_layman.md (plain English; fixed a
   stray non-English token). README v0.3 COMPLETE.
+- 2026-12-18: BUG CHECK PASS (user-directed). Fixed np.roll WRAP contamination in
+  derivatives (headscarp_morph.py + presentation_figure.py): roll pulls opposite-side
+  pixels into border rows. First fix attempt used wrong offsets (2 instead of 1) — the
+  synthetic gate CAUGHT it (slope 43 deg vs 25 deg, pass=False); corrected, re-run:
+  synth PASS identical (25.000 deg, zero-cross 149, floors 6.67/0.64). Real stats moved:
+  A_2018 raw prof_mean_abs 63.4 -> 53.7, smoothed 13.9 -> 3.04 — the earlier "~4x floor
+  smoothed" claim was border-contamination-inflated; corrected everywhere (QA/README/
+  writeups): honest claim = raw ~1.8x floor (real but weak), smoothed at floor level,
+  areal means too coarse for headscarp-scale features. Also: headscarp_candidates.py
+  now reads the cached local burnscar copy (reproducibility rule) and is listed in the
+  README. Figure re-rendered + QA'd. Toolboxes (p06 + gis_portfolio) updated.
