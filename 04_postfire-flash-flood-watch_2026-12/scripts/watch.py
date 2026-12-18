@@ -116,8 +116,8 @@ try:
     import matplotlib.pyplot as plt
     COLORS={"BELOW T2":"#2ca02c","ALERT >=T2":"#ff7f0e","ALERT >=T5":"#d62728",
             "DRY/NO VALUE":"#7f7f7f","NO DATA":"#7f7f7f"}
-    fig=plt.figure(figsize=(12,8))          # horizontal squeeze: map left, panel tight right
-    ax=fig.add_axes([0.05,0.06,0.65,0.835])   # up into top band, right into panel gap
+    fig=plt.figure(figsize=(11,8))          # narrower figure: kill right-side white space
+    ax=fig.add_axes([0.05,0.06,0.70,0.845])   # map sized up per red box: wider + full height
     # regional basemap (background noise): muted hillshade under everything
     bm_path=os.path.join(OUT,"basemap.png")
     if os.path.exists(bm_path):
@@ -152,7 +152,7 @@ try:
                  fontsize=10, y=0.995)
     ax.set_xlabel("lon"); ax.set_ylabel("lat")
     # soil context panel in the right whitespace (SSURGO via SDA; qualitative)
-    sx=fig.add_axes([0.72,0.06,0.28,0.835]); sx.axis("off")  # pushed right, top aligned to map
+    sx=fig.add_axes([0.775,0.06,0.225,0.845]); sx.axis("off")  # tighter column right of the wider map
     def tier(rc): return "RESPONSIVE" if rc in ("Very high","High") else "BUFFERED"
     lines=["SOIL CONTEXT — SSURGO via USDA SDA","(pre-fire; centroid bias: point unit,","not basin mean; qualitative only)",""]
     for r in rows:
@@ -163,8 +163,8 @@ try:
         lines.append(f"{r['site']} {r.get('name','')}")
         lines.append(f"  {d['compname']} ({d['comppct_r']}%)  hyd {d['hydgrp'] or '-'}  {d['drainagecl']}")
         lines.append(f"  runoff {d['runoff']}  slope {d['slope_r']}%  -> {tier(d['runoff'])} (centroid)")
-        lines.append(""); lines.append("")  # pieces fill back down to ~map height
-    sx.text(0,1,"\n".join(lines),va="top",ha="left",fontsize=8.5,transform=sx.transAxes,linespacing=2.3)
+        lines.append("")  # single separator: green marks = no gap between pieces
+    sx.text(0,1,"\n".join(lines),va="top",ha="left",fontsize=8.5,transform=sx.transAxes,linespacing=1.5)
     fig.savefig(os.path.join(OUT,"status_map.png"),dpi=140,bbox_inches="tight")
     plt.close(fig)
     print(f"map -> outputs/status_map.png")
