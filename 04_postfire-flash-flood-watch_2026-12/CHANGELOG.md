@@ -66,3 +66,4 @@
 - Soil context integrated (SSURGO via USDA SDA post.rest; T-SQL over HTTP, XML result): outputs/raw/soil_context.json cached; status map widened (14x8), map left, soil panel right (dominant component, hydgrp, runoff class, slope -> responsive/buffered at centroid, qualitative). First layout attempt overlapped suptitle; panel lowered to clear (QA screenshot re-checked).
 - Map polish: soil panel widened (0.30 fig-width), fontsize 9 / linespacing 2.2 / double blank lines between sites so panel text spans ~map height; QA screenshot: no overlap, no dead whitespace, exit 0.
 - Map squeeze: figure 14x8 -> 14x7; soil panel single blank between pieces (4 line-slots each); linespacing 2.2 -> 1.8. QA: compact, no overlap, exit 0.
+- Map expansion (user-directed): axes up into top band (bottom 0.06, top 0.895) and right to 0.70; soil panel pushed to 0.72, fontsize 8.5 / ls 2.3; title fontsize 10 clear of map. QA screenshot verified.

@@ -35,3 +35,4 @@
 - Soil panel QA 2026-12-17: SDA point queries returned mukeys + dominant components for all 4 centroids (Corducci A/very-low-runoff x2, Sedimentary rock land very-high-runoff, Orthents A/low). Map QA: first render overlapped suptitle line 4; panel top lowered to 0.84 fig-coords; re-render clean, exit 0.
 - Layout polish QA 2026-12-17: panel text height ≈ map height (visually verified); panel clear of suptitle; no wrapping of the longest lines at fontsize 9 within 0.30 fig-width.
 - Squeeze QA 2026-12-17: panel pieces = 3 text lines + 1 blank; tighter leading; panel clear of suptitle; verified in screenshot.
+- Expansion QA 2026-12-17: map top clear of suptitle (gap ~0.02 fig); panel top aligned to map top; no wrapping at fontsize 8.5 within 0.28 fig-width; exit 0.
