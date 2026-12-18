@@ -152,7 +152,7 @@ try:
                  fontsize=11, y=0.99)
     ax.set_xlabel("lon"); ax.set_ylabel("lat")
     # soil context panel in the right whitespace (SSURGO via SDA; qualitative)
-    sx=fig.add_axes([0.70,0.06,0.28,0.78]); sx.axis("off")  # top 0.84: clear of suptitle
+    sx=fig.add_axes([0.68,0.06,0.30,0.78]); sx.axis("off")  # top 0.84: clear of suptitle
     def tier(rc): return "RESPONSIVE" if rc in ("Very high","High") else "BUFFERED"
     lines=["SOIL CONTEXT — SSURGO via USDA SDA","(pre-fire; centroid bias: point unit,","not basin mean; qualitative only)",""]
     for r in rows:
@@ -163,8 +163,8 @@ try:
         lines.append(f"{r['site']} {r.get('name','')}")
         lines.append(f"  {d['compname']} ({d['comppct_r']}%)  hyd {d['hydgrp'] or '-'}  {d['drainagecl']}")
         lines.append(f"  runoff {d['runoff']}  slope {d['slope_r']}%  -> {tier(d['runoff'])} (centroid)")
-        lines.append("")
-    sx.text(0,1,"\n".join(lines),va="top",ha="left",fontsize=8,transform=sx.transAxes,linespacing=1.6)
+        lines.append(""); lines.append("")  # breathing room: panel fills to ~map height
+    sx.text(0,1,"\n".join(lines),va="top",ha="left",fontsize=9,transform=sx.transAxes,linespacing=2.2)
     fig.savefig(os.path.join(OUT,"status_map.png"),dpi=140,bbox_inches="tight")
     plt.close(fig)
     print(f"map -> outputs/status_map.png")
