@@ -26,9 +26,12 @@ once the project is published.
 - New in v1.1: a "rain trigger" — a simple check of whether recent or
   forecast rain in each watershed crossed published intensity bars (a hard
   hour vs a gentle day). If it does, the watch flags an alert even before
-  the gauges move. Today everything is quiet. The 1-hour bar comes from a
-  USGS fire-specific assessment for this burn scar; the longer bars are
-  regional and indicative — neither is an official flood warning.
+  the gauges move. Today everything is quiet. This check is deliberately a
+  hybrid: the 1-hour bar (32.4 mm) comes from a USGS fire-specific assessment
+  for this burn scar — about 3x stricter than the old regional number — while
+  the 6-hour and 24-hour bars use published regional values from a Cannon
+  (2011) study, because no fire-specific long-duration bars exist. Both are
+  indicative, not official flood warnings.
 - Current state: quiet — all four gages well below thresholds.
 - Honest limits: short records at some gauges, thresholds indicative not
   official, one basin effectively unobserved since the fire.

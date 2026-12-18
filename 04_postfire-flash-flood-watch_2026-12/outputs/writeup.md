@@ -39,7 +39,9 @@ historical quantiles, and what has rainfall done since the fire?
 ## Rainfall trigger layer (v1.1, 2026-12-17)
 Leading indicator paired with the gage-response layer. Per basin centroid:
 Open-Meteo hourly precipitation (past 2-day reanalysis + 3-day forecast);
-rolling 1/6/24-h sums, max per window. Mixed provenance (2026-12-17):
+rolling 1/6/24-h sums, max per window. HYBRID provenance (adopted 2026-12-17:
+fire-specific 1h bar + regional Cannon 6/24h bars — Cannon remains in use for
+the long durations because no fire-specific long-duration bars exist):
 
 | window | EXCEEDED | APPROACHING (80%) | source |
 |---|---|---|---|
