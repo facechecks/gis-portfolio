@@ -2,3 +2,6 @@
 nondeliverables/
 __pycache__/
 *.pyc
+
+# studio sandbox artifacts
+.unsloth_sandbox_remap.json
