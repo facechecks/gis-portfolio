@@ -60,11 +60,15 @@ for site,(lon,lat) in GAUGES.items():
 
 # --- rainfall trigger layer (indicative) ---------------------------------
 # Open-Meteo forecast API (keyless): hourly precip, past 2 days + 3 days forecast.
-# Thresholds: Cannon et al. (2011, Natural Hazards 59:1531-1551) San Gabriel
-# relationships A = 0.4*D^0.5 (Magnitude I lower bound), D in hours, A in inches
-# (unit interpretation per USGS emergency-response charts). INDICATIVE only;
-# empirical regional relationships, not fire-specific — see report.md limits.
-RAIN_MM={1:10.2, 6:24.8, 24:49.7}
+# Thresholds (mixed provenance, documented in writeup.md):
+# - 1h bar: FIRE-SPECIFIC — Madre PWFDF v1.0 median threshold R60_50 = 32.4 mm
+#   (USGS ScienceBase item 6877ae1ad4be025a49208c2e; cached outputs/raw/
+#   madre_median_thresholds.csv). 15/30-min bars NOT evaluable: Open-Meteo is
+#   hourly. 50% level adopted 2026-12-17 (user decision); 75% alt = 43.5 mm.
+# - 6h/24h bars: Cannon et al. (2011, Natural Hazards 59:1531-1551) San Gabriel
+#   A = 0.4*D^0.5 in (Magnitude I lower bound), inches per USGS charts. No
+#   fire-specific long-duration bars exist. INDICATIVE overall.
+RAIN_MM={1:32.4, 6:24.8, 24:49.7}
 rain_rows=[]; rain_alert=False
 for site,(lon,lat) in GAUGES.items():
     try:
@@ -140,7 +144,7 @@ try:
     ax.set_title(f"Flash-flood watch — {today.isoformat()}: {'ALERT' if alert else 'normal'}\n"
                  "green below T2 | orange >=T2 | red >=T5 | gray no value / no data\n"
                  "T2/T5 = flow exceeded on average every 2/5 years (per-gage Gumbel fit; values in report.md)\n"
-                 "rain: 1/6/24h totals vs A=0.4·D^0.5 in (Cannon 2011 San Gabriel, indicative)")
+                 "rain: 1h vs 32.4 mm fire-specific (Madre PWFDF v1.0 median) | 6/24h vs Cannon 2011 (indicative)")
     ax.set_xlabel("lon"); ax.set_ylabel("lat")
     fig.savefig(os.path.join(OUT,"status_map.png"),dpi=140,bbox_inches="tight")
     plt.close(fig)

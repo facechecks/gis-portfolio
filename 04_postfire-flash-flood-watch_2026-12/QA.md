@@ -31,3 +31,4 @@
     background, scar (alpha 0.35) and verdict dots (s=160) dominant; axes and
     verdict colors correct.
 - Rainfall layer dry run 2026-12-17: all 4 sites BELOW (0.0 mm across 1/6/24h), alert=False, exit 0. Log lines + JSON block present. Map QA screenshot: 4-line title, per-dot rain sublabels, bottom panel legible, no overlap. SSURGO fpac endpoint returned 0 features -> soil context column pending (documented, not fabricated).
+- Threshold upgrade QA 2026-12-17: dry run after 1h bar 10.2->32.4 mm; log shows 1h 0.0/32.4 per site; exit 0; map title line reflects mixed provenance. CSV provenance: ScienceBase item 6877ae1ad4be025a49208c2e (CC0).

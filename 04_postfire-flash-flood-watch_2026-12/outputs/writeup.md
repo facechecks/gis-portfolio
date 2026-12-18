@@ -39,15 +39,24 @@ historical quantiles, and what has rainfall done since the fire?
 ## Rainfall trigger layer (v1.1, 2026-12-17)
 Leading indicator paired with the gage-response layer. Per basin centroid:
 Open-Meteo hourly precipitation (past 2-day reanalysis + 3-day forecast);
-rolling 1/6/24-h sums, max per window; thresholds from the Cannon et al.
-(2011) San Gabriel relationship A = 0.4·D^0.5 inches (Magnitude I lower
-bound), inches interpreted per USGS emergency-response charts:
+rolling 1/6/24-h sums, max per window. Mixed provenance (2026-12-17):
 
-| window | EXCEEDED | APPROACHING (80%) |
-|---|---|---|
-| 1h | 10.2 mm | 8.2 mm |
-| 6h | 24.8 mm | 19.8 mm |
-| 24h | 49.7 mm | 39.8 mm |
+| window | EXCEEDED | APPROACHING (80%) | source |
+|---|---|---|---|
+| 1h | 32.4 mm | 25.9 mm | FIRE-SPECIFIC: Madre PWFDF v1.0 median R60_50 |
+| 6h | 24.8 mm | 19.8 mm | Cannon et al. (2011) San Gabriel lower bound |
+| 24h | 49.7 mm | 39.8 mm | Cannon et al. (2011) San Gabriel lower bound |
+
+The fire-specific bar comes from the USGS postfire debris-flow assessment for
+the Madre scar (ScienceBase item 6877ae1ad4be025a49208c2e, v1.0 assessed
+2025-07-16, CC0; `median-thresholds.csv` cached in `outputs/raw/`). Its 15/30-
+min bars (11.3/17.2 mm) are NOT evaluable — Open-Meteo precip is hourly — so
+only the 60-min bar is used; the 50% level was adopted 2026-12-17 (user
+decision), with the 75% level (43.5 mm) noted as the conservative alternative.
+Fire-specific median (32.4 mm/1h) is ~3× the regional 1h lower bound (10.2 mm):
+the regional number is a conservative floor, the assessment bar is the design
+value for this burn scar. No fire-specific long-duration bars exist, so 6/24h
+stay regional (Cannon A = 0.4·D^0.5 in, inches per USGS charts).
 
 Any window crossing its bar sets `rain_alert` -> overall alert + exit 1.
 Surfaces in log lines (max vs threshold per window), watch_status.json
@@ -75,12 +84,13 @@ model output, not gauge observations.
 - 11136710 quantiles from a ~5-yr record — low confidence, labeled secondary.
 - Precip at centroids, not basin-mean; orographic gradients in these ranges.
 - Rainfall trigger: model precipitation (Open-Meteo reanalysis/forecast), not
-  gauge observations; regional empirical thresholds (Cannon 2011 San Gabriel),
-  inches-interpreted — indicative, not an official warning product.
+  gauge observations; mixed provenance (fire-specific 1h + regional Cannon 6/24h),
+  inches-interpreted regional bars — indicative, not an official warning product.
+  Hourly resolution cannot evaluate the fire assessment's 15/30-min bars.
 
 ## Status
-v1.1 LOCAL COMPLETE (2026-12-17): live runner tested, scheduled locally, cloud
-workflow staged; rainfall trigger layer added (indicative, thresholds in the
-section above). Current state (2026-12-17): quiescent — all four gages below
+v1.2 LOCAL COMPLETE (2026-12-17): live runner tested, scheduled locally, cloud
+workflow staged; rainfall trigger layer added and upgraded to fire-specific
+1h bar (thresholds in the section above). Current state (2026-12-17): quiescent — all four gages below
 T2 and all rain triggers BELOW; Cuyama bl Buckhorn Cyn receding at ~1.5 cfs
 after the Dec 1 AR peak.
