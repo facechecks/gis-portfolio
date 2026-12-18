@@ -36,6 +36,27 @@ historical quantiles, and what has rainfall done since the fire?
   0 normal / 1 alert / 2 fetch failure. Log + JSON + map appended each run.
 - Precip context: rolling 24-h/72-h maxima since 1950 + post-fire maxima.
 
+## Rainfall trigger layer (v1.1, 2026-12-17)
+Leading indicator paired with the gage-response layer. Per basin centroid:
+Open-Meteo hourly precipitation (past 2-day reanalysis + 3-day forecast);
+rolling 1/6/24-h sums, max per window; thresholds from the Cannon et al.
+(2011) San Gabriel relationship A = 0.4·D^0.5 inches (Magnitude I lower
+bound), inches interpreted per USGS emergency-response charts:
+
+| window | EXCEEDED | APPROACHING (80%) |
+|---|---|---|
+| 1h | 10.2 mm | 8.2 mm |
+| 6h | 24.8 mm | 19.8 mm |
+| 24h | 49.7 mm | 39.8 mm |
+
+Any window crossing its bar sets `rain_alert` -> overall alert + exit 1.
+Surfaces in log lines (max vs threshold per window), watch_status.json
+(`rain_alert`/`rainfall`), map title line, per-dot sublabels, bottom panel.
+Rationale: gages respond AFTER rain; hydrophobic burn scars respond fast,
+so the driver layer can flag conditions before the streams move. Thresholds
+are indicative — regional empirical, not fire-specific; precipitation is
+model output, not gauge observations.
+
 ## How it was built (the part that mattered)
 - Gage selection was evidence-driven: 7 candidates -> 4, each drop verified
   against the API (no records = dropped, not assumed).
@@ -53,8 +74,13 @@ historical quantiles, and what has rainfall done since the fire?
 - Gumbel on <=23-yr maxima; quantiles indicative, not Bulletin 17B compliant.
 - 11136710 quantiles from a ~5-yr record — low confidence, labeled secondary.
 - Precip at centroids, not basin-mean; orographic gradients in these ranges.
+- Rainfall trigger: model precipitation (Open-Meteo reanalysis/forecast), not
+  gauge observations; regional empirical thresholds (Cannon 2011 San Gabriel),
+  inches-interpreted — indicative, not an official warning product.
 
 ## Status
-v1.0 LOCAL COMPLETE (2026-12-17): live runner tested, scheduled locally, cloud
-workflow staged. Current state (2026-12-17): quiescent — all four gages below
-T2; Cuyama bl Buckhorn Cyn receding at ~1.5 cfs after the Dec 1 AR peak.
+v1.1 LOCAL COMPLETE (2026-12-17): live runner tested, scheduled locally, cloud
+workflow staged; rainfall trigger layer added (indicative, thresholds in the
+section above). Current state (2026-12-17): quiescent — all four gages below
+T2 and all rain triggers BELOW; Cuyama bl Buckhorn Cyn receding at ~1.5 cfs
+after the Dec 1 AR peak.

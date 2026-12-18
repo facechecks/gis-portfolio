@@ -23,6 +23,11 @@ once the project is published.
   the streams are responding.
 - Automation: daily schedule (Windows task locally; GitHub Actions staged for
   the cloud), exit codes so any scheduler can react to an alert.
+- New in v1.1: a "rain trigger" — a simple check of whether recent or
+  forecast rain in each watershed crossed published intensity bars (a hard
+  hour vs a gentle day). If it does, the watch flags an alert even before
+  the gauges move. Today everything is quiet. The bars come from a regional
+  study and are indicative, not an official flood warning.
 - Current state: quiet — all four gages well below thresholds.
 - Honest limits: short records at some gauges, thresholds indicative not
   official, one basin effectively unobserved since the fire.
