@@ -31,7 +31,10 @@ original fire-perimeter data stores it.
 
 **v1.1 follow-up (severity + terrain)**: a second satellite index (dNBR, which also
 measures the shortwave-infrared drop burned ground shows) says the fire was mostly
-**low-to-moderate severity** — almost no pixel hit the "high" class. From elevation data,
-**north-facing ground recovered better** (78% vs 70% for south-facing), which fits the
-north tiles doing best; steepness mattered less. One caution: the "recovered" line sits
+**low-to-moderate severity** — almost no pixel hit the "high" class, so burn severity
+can't explain the slow corners; it's the terrain. From elevation data, **north-facing
+ground recovered better** (78% vs 70% for south-facing), which fits the north tiles doing
+best; steepness mattered less. Practical takeaway: **south-facing slopes get first call
+on reseeding and erosion control** — and those are the same steep slopes that turn into
+debris flow in the next big rain (project 01). One caution: the "recovered" line sits
 inside normal seasonal wobble, so treat the percentages as ballpark, not exact.

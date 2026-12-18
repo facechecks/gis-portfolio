@@ -82,3 +82,16 @@ greened back, and where is recovery lagging?
 - Figures: `outputs/figures/dnbr_severity.png`, `stratification.png`; stats:
   `outputs/stats/dnbr_stratify_stats.json`. Harmonic/LandTrendr fitting skipped (user
   decision, link speed) — it needs no new downloads if revisited.
+
+## Implications (v1.1)
+- **The severity check is a useful negative result:** burn severity cannot explain the
+  recovery lag, so attention redirects to terrain — and the cleanest terrain control is
+  aspect (north 78% vs south 70%).
+- **Actionable signal:** south-facing slopes are the slow zone to prioritize for
+  reseeding/erosion control; they are also the steepest ground, which is where post-fire
+  debris-flow initiation risk (project 01) overlaps — the same slopes that recover
+  slowest are the ones that fail first in the next big rain.
+- **Credibility bound:** recovery percentages are directional, not decision-grade —
+  the -0.05 threshold sits inside seasonal noise. Headline 73.3% stands unchanged.
+- **Reusable method:** the severity-class + stratification pipeline (cached scenes +
+  Earth Search DEM) is a template that drops onto any future fire in this portfolio.

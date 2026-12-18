@@ -33,3 +33,7 @@
 - Figures: outputs/figures/dnbr_severity.png, stratification.png. Stats: dnbr_stratify_stats.json.
 - Harmonic/LandTrendr fit SKIPPED by user decision (link speed); needs no downloads if revisited.
 - Toolboxes (p05 + portfolio) updated before starting, per user. Four QA bugs fixed (see QA.md).
+- Figure QA fix: stratification y-axis roof raised 100 -> 112 so the 99% label clears the title.
+- Implications added to both writeups: severity-negative result redirects to terrain; south-facing
+  slopes prioritized for reseeding/erosion control (overlaps P01 debris-flow initiation);
+  percentages directional not decision-grade; severity+stratification pipeline is reusable.
