@@ -23,6 +23,7 @@ from rasterio.transform import Affine
 from rasterio.crs import CRS
 from rasterio.warp import reproject, Resampling
 import rasterio.features
+from matplotlib.ticker import FuncFormatter
 import geopandas as gpd
 import matplotlib
 matplotlib.use("Agg")
@@ -245,6 +246,9 @@ def main():
                          norm=BoundaryNorm(sev_bins, len(sev_labels), clip=False),
                          extent=[X0, X1, Y0, Y1], interpolation="nearest")
     axes[0].set_title(f"dNBR severity (immediate, offset {off:+.2f})")
+    axes[0].set_xlabel("UTM easting (km)"); axes[0].set_ylabel("UTM northing (km)")
+    axes[0].xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v/1000:.0f}"))
+    axes[0].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v/1000:.0f}"))
     cb0 = fig.colorbar(im0, ax=axes[0], ticks=sev_bins[:-1])
     cb0.set_ticklabels(sev_labels)
     rec_cmap = ListedColormap(["#d7191c", "#fdae61", "#1a9641"])
@@ -252,6 +256,9 @@ def main():
                          norm=BoundaryNorm([-0.5, 0.5, 1.5, 2.5], 3),
                          extent=[X0, X1, Y0, Y1], interpolation="nearest")
     axes[1].set_title("NDVI recovery class (Jul-Sep 24 -> Jul-Sep 26)")
+    axes[1].set_xlabel("UTM easting (km)"); axes[1].set_ylabel("UTM northing (km)")
+    axes[1].xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v/1000:.0f}"))
+    axes[1].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v/1000:.0f}"))
     cb1 = fig.colorbar(im1, ax=axes[1], ticks=[0, 1, 2])
     cb1.set_ticklabels(["not recovered", "partial", "recovered"])
     fig.tight_layout(); fig.savefig(FIG / "dnbr_severity.png", dpi=130); plt.close(fig)

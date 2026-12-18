@@ -37,3 +37,13 @@
 - Implications added to both writeups: severity-negative result redirects to terrain; south-facing
   slopes prioritized for reseeding/erosion control (overlaps P01 debris-flow initiation);
   percentages directional not decision-grade; severity+stratification pipeline is reusable.
+
+## 2026-12-17 — v1.2: figure audit
+- All figures audited by eye; map figures upgraded: geographic 2x2 tile layout (was reading
+  order — tiles span UTM zones 32610/32611), lat/lon ticks, 10 km scale bars, north arrows,
+  dissolved scar perimeter outline (was promised but never drawn), per-tile % in class titles,
+  UTM-km axis labels on dNBR panels. presentable_map.png = byte copy of ndvi_maps.png (noted).
+- QA bugs fixed: lat/lon tick positions needed the REVERSE transformer (forward positions fell
+  outside axes, ticks silently dropped); per-fragment outlines drowned class colors (dissolved,
+  lw 0.3). Stats unchanged on re-run (73.3% ALL; per-tile 75.0/91.2/44.7/82.2).
+- Toolboxes updated with multi-panel map audit checklist.

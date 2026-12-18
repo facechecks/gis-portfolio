@@ -4,7 +4,9 @@ Axis: EO time series + cloud processing (attacks the "no time dimension" blind
 spot; P01 = where ground is weak, P04 = is it happening now, P05 = how is the
 land recovering over time). Ties directly to P01's scar GeoJSON.
 
-STATUS: v1.1 COMPLETE (2026-12-17). v1.1 adds dNBR severity cross-check (36 B8A+B12 scenes,
+STATUS: v1.2 COMPLETE (2026-12-17). v1.2 = figure audit: map figures rebuilt with geographic
+2x2 tile layout, lat/lon ticks, 10 km scale bars, north arrows, scar perimeter outline, per-tile
+% titles, UTM-km axis labels (stats unchanged). v1.1 adds dNBR severity cross-check (36 B8A+B12 scenes,
 Key & Benson classes, unburned offset +0.068; fire was low-to-mod severity, >0.66 = 0.03%) and
 slope/aspect stratification from Copernicus GLO-30 DEM (north 78% vs south 70% recovered;
 slope gradient weak). Harmonic/LandTrendr fit skipped by user (link speed). Figures:
@@ -19,6 +21,7 @@ Remaining: repo assembly (HOLD — one monorepo after P06).
 
 FILES:
   outputs/presentable_map.png      season-matched NDVI pair, Jul-Sep 2024 vs Jul-Sep 2026, 4 tiles
+                                   (geographic layout; byte copy of figures/ndvi_maps.png, kept in sync)
   outputs/figures/ndvi_timeseries.png   monthly NDVI anomaly, scar vs unburned control
   outputs/figures/recovery_classes.png  per-pixel recovery classes (3 classes, scar-masked)
   outputs/stats/ndvi_stats.json    monthly burn/ctrl means + baselines

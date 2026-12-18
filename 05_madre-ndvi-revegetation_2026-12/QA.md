@@ -71,3 +71,22 @@
   pixels, not meaningful. Slope gradient weak (81/75/75); aspect clean: north 78% vs south 70%.
   Figures QA'd by eye: dnbr_severity.png, stratification.png.
 - Stats: outputs/stats/dnbr_stratify_stats.json. README/CHANGELOG/toolboxes flipped.
+
+## 2026-12-17 — v1.2: figure audit (user-directed)
+- All six figures viewed and audited. Findings: (1) map panels had NO axes/scale/
+  north arrow — no spatial reference at all; (2) tile layout was reading order, not
+  geographic — tiles span UTM zones 32610 (T10SG*) and 32611 (T11SK*) with northing
+  defining the north band, so a shared axis is impossible and layout misled spatial
+  relationships; (3) docstring promised a scar outline that was never drawn; (4)
+  dnbr_severity panels had no axis labels (raw metres with 1e6 offset); (5)
+  presentable_map.png was a BYTE-IDENTICAL copy of ndvi_maps.png (md5 match) — noted,
+  kept in sync; (6) timeseries + stratification figures complete as-is.
+- Upgrades: geographic 2x2 layout per season (north band on top), lat/lon ticks per
+  panel, 10 km scale bars + north arrows, dissolved scar perimeter outline, per-tile %
+  recovered in class titles, UTM-km axis labels on dNBR panels. Stats unchanged
+  (re-run reproduced identical numbers: 73.3% ALL, per-tile 75.0/91.2/44.7/82.2).
+- QA bugs caught by eye during the pass: (a) tick positions computed with the FORWARD
+  (UTM->latlon) transformer landed outside the axes — matplotlib silently dropped all
+  ticks; fixed with the reverse transformer. (b) per-fragment outlines (189 polys) at
+  lw 0.4 drowned the 20 m class colors — fixed: dissolved perimeter only, lw 0.3.
+- Toolboxes (p05 + portfolio) updated with the multi-panel map audit checklist.
