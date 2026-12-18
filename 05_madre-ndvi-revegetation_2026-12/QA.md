@@ -28,3 +28,28 @@
   green-up + revegetation), ~0 by late 2026. Control anomaly stays within +/-0.2, no
   trend — synthetic validation PASSES. Gaps: 2025-09 (both scenes invalid), 2026-02 ctrl.
 - Figure: outputs/figures/ndvi_timeseries.png (QA viewed). Stats: outputs/stats/ndvi_stats.json.
+
+## 2026-12-17 — maps + recovery classification (v0.2)
+- ndvi_maps.py: season-matched composites (Jul-Sep 2024 baseline vs Jul-Sep 2026 post-fire)
+  per tile + per-pixel recovery classes (d<-0.15 / -0.15..-0.05 / >=-0.05), masked to scar.
+- QA bug found+fixed: burn overlay plotted in map meters on pixel-index axes rescaled the
+  panels to invisible specks — fixed with georeferenced imshow extent (crs/transform/shape
+  captured BEFORE dataset close; closed rasterio src attrs are not safe to read after).
+- QA bug found+fixed: class figure rendered outside-scar pixels as index 0 (red = not
+  recovered) — now NaN-masked to background.
+- Result (scar-masked): baseline 0.279 -> recovery 0.295; 73.3% of scar pixels recovered.
+  Per tile: T10SGD 75.0%, T10SGE 91.2%, T11SKV 82.2%, T11SKU lagging at 44.7%.
+- Figures QA viewed: ndvi_maps.png, recovery_classes.png. Scar renders fragmented (189
+  polygons in P01 madre_burnscar.json) — honest representation, noted in writeup.
+
+## 2026-12-17 — writeup pass (v1.0)
+- Writeup numbers recomputed from outputs/stats/ndvi_stats.json, not transcribed from
+  memory: burn anomaly min -0.486 (2025-07) / max +0.484 (2026-02); control range
+  -0.126..+0.187 with no trend — matches the QA'd timeseries figure.
+- All three figures re-viewed by eye before writeup: timeseries dip/peak/gap consistent
+  with stats; recovery classes red concentrated in T11SKU (44.7%); maps panels
+  scar-masked (fragmentation = honest 189-polygon representation).
+- Fire dates verified against live sources (CAL FIRE incident page + news): ignited
+  2025-07-02, 80,779 ac, contained 2025-07-26 — consistent with the Jul-Aug 2025
+  anomaly drop. Residual risk: 2025-09 gap and 2026-02 control gap left open (documented
+  in writeup limitations).
