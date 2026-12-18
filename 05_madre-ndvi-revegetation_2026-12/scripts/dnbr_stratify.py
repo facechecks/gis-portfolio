@@ -263,9 +263,9 @@ def main():
         d = stats[key]
         ax.bar(range(len(d)), list(d.values()), color="#1a9641")
         ax.set_xticks(range(len(d)), list(d.keys()), rotation=30, ha="right")
-        ax.set_ylim(0, 100); ax.set_title(title); ax.set_ylabel("% pixels recovered")
+        ax.set_ylim(0, 112); ax.set_title(title); ax.set_ylabel("% pixels recovered")
         for i, v in enumerate(d.values()):
-            ax.text(i, v + 1, f"{v:.0f}", ha="center")
+            ax.text(i, v + 1.5, f"{v:.0f}", ha="center")
     fig.tight_layout(); fig.savefig(FIG / "stratification.png", dpi=130); plt.close(fig)
     print("figures written")
 
