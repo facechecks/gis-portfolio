@@ -116,7 +116,7 @@ try:
     import matplotlib.pyplot as plt
     COLORS={"BELOW T2":"#2ca02c","ALERT >=T2":"#ff7f0e","ALERT >=T5":"#d62728",
             "DRY/NO VALUE":"#7f7f7f","NO DATA":"#7f7f7f"}
-    fig=plt.figure(figsize=(14,8))          # widened: map left, soil panel right
+    fig=plt.figure(figsize=(14,7))          # squeezed: map left, soil panel right
     ax=fig.add_axes([0.06,0.08,0.60,0.84])
     # regional basemap (background noise): muted hillshade under everything
     bm_path=os.path.join(OUT,"basemap.png")
@@ -163,8 +163,8 @@ try:
         lines.append(f"{r['site']} {r.get('name','')}")
         lines.append(f"  {d['compname']} ({d['comppct_r']}%)  hyd {d['hydgrp'] or '-'}  {d['drainagecl']}")
         lines.append(f"  runoff {d['runoff']}  slope {d['slope_r']}%  -> {tier(d['runoff'])} (centroid)")
-        lines.append(""); lines.append("")  # breathing room: panel fills to ~map height
-    sx.text(0,1,"\n".join(lines),va="top",ha="left",fontsize=9,transform=sx.transAxes,linespacing=2.2)
+        lines.append("")  # single blank between pieces (4 line-slots each)
+    sx.text(0,1,"\n".join(lines),va="top",ha="left",fontsize=9,transform=sx.transAxes,linespacing=1.8)
     fig.savefig(os.path.join(OUT,"status_map.png"),dpi=140,bbox_inches="tight")
     plt.close(fig)
     print(f"map -> outputs/status_map.png")

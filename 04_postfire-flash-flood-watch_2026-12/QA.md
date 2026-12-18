@@ -34,3 +34,4 @@
 - Threshold upgrade QA 2026-12-17: dry run after 1h bar 10.2->32.4 mm; log shows 1h 0.0/32.4 per site; exit 0; map title line reflects mixed provenance. CSV provenance: ScienceBase item 6877ae1ad4be025a49208c2e (CC0).
 - Soil panel QA 2026-12-17: SDA point queries returned mukeys + dominant components for all 4 centroids (Corducci A/very-low-runoff x2, Sedimentary rock land very-high-runoff, Orthents A/low). Map QA: first render overlapped suptitle line 4; panel top lowered to 0.84 fig-coords; re-render clean, exit 0.
 - Layout polish QA 2026-12-17: panel text height ≈ map height (visually verified); panel clear of suptitle; no wrapping of the longest lines at fontsize 9 within 0.30 fig-width.
+- Squeeze QA 2026-12-17: panel pieces = 3 text lines + 1 blank; tighter leading; panel clear of suptitle; verified in screenshot.
