@@ -117,7 +117,7 @@ try:
     COLORS={"BELOW T2":"#2ca02c","ALERT >=T2":"#ff7f0e","ALERT >=T5":"#d62728",
             "DRY/NO VALUE":"#7f7f7f","NO DATA":"#7f7f7f"}
     fig=plt.figure(figsize=(11,8))          # narrower figure: kill right-side white space
-    ax=fig.add_axes([0.05,0.06,0.70,0.845])   # map sized up per red box: wider + full height
+    ax=fig.add_axes([0.05,0.035,0.70,0.875])  # top just under title block, bottom just above lon/footer
     # regional basemap (background noise): muted hillshade under everything
     bm_path=os.path.join(OUT,"basemap.png")
     if os.path.exists(bm_path):
@@ -126,6 +126,7 @@ try:
             ax.imshow(plt.imread(bm_path),extent=bm_meta["extent"],alpha=0.45,zorder=0)
         except Exception:
             pass
+    ax.set_aspect("auto")  # imshow's equal-aspect box shrink created the phantom gap bands
     scar_path=os.path.join(ROOT,"..","01_madre-postfire-debris-flow_2026-12","madre_burnscar.json")
     if os.path.exists(scar_path):
         scar=json.load(open(scar_path))
@@ -144,27 +145,34 @@ try:
         if rr and "max_mm" in rr:
             ax.annotate(f"rain {rr['verdict']}",(lon,lat),textcoords="offset points",xytext=(9,-22),fontsize=7,color="#444")
     panel="  |  ".join(f"{r['site']} {r['verdict']}" for r in rain_rows)
-    fig.text(0.05,0.015,"rain triggers (1/6/24h): "+panel,fontsize=7,va="bottom",ha="left")
+    ax.text(0.0,-0.10,"rain triggers (1/6/24h): "+panel,fontsize=7,va="top",ha="left",transform=ax.transAxes)
     fig.suptitle(f"Flash-flood watch — {today.isoformat()}: {'ALERT' if alert else 'normal'}\n"
                  "green below T2 | orange >=T2 | red >=T5 | gray no value / no data\n"
                  "T2/T5 = flow exceeded on average every 2/5 years (per-gage Gumbel fit; values in report.md)\n"
                  "rain: 1h vs 32.4 mm fire-specific (Madre PWFDF v1.0 median) | 6/24h vs Cannon 2011 (indicative)",
-                 fontsize=10, y=0.995)
+                 fontsize=10, y=0.998, va="top")
     ax.set_xlabel("lon"); ax.set_ylabel("lat")
     # soil context panel in the right whitespace (SSURGO via SDA; qualitative)
-    sx=fig.add_axes([0.775,0.06,0.225,0.845]); sx.axis("off")  # tighter column right of the wider map
+    sx=fig.add_axes([0.775,0.035,0.225,0.87]); sx.axis("off")  # top just under title band, bottom = map bottom
     def tier(rc): return "RESPONSIVE" if rc in ("Very high","High") else "BUFFERED"
-    lines=["SOIL CONTEXT — SSURGO via USDA SDA","(pre-fire; centroid bias: point unit,","not basin mean; qualitative only)",""]
+    def wrap(s,w=40,ind="  "):
+        # narrow column: wrap to more, shorter lines so text fills the pink-box height
+        import textwrap
+        out=textwrap.wrap(s,w,drop_whitespace=True)
+        return [out[0]]+[ind+x for x in out[1:]]
+    lines=wrap("SOIL CONTEXT — SSURGO via USDA SDA",30)+wrap("(pre-fire; centroid bias: point unit, not basin mean; qualitative only)",30)
+    lines.append("")
     for r in rows:
         sc=soil.get(r["site"])
         if not sc:
-            lines.append(f"{r['site']}: no soil record"); continue
+            lines+=wrap(f"{r['site']}: no soil record",30); continue
         d=sc["dominant"]
-        lines.append(f"{r['site']} {r.get('name','')}")
-        lines.append(f"  {d['compname']} ({d['comppct_r']}%)  hyd {d['hydgrp'] or '-'}  {d['drainagecl']}")
-        lines.append(f"  runoff {d['runoff']}  slope {d['slope_r']}%  -> {tier(d['runoff'])} (centroid)")
-        lines.append("")  # single separator: green marks = no gap between pieces
-    sx.text(0,1,"\n".join(lines),va="top",ha="left",fontsize=8.5,transform=sx.transAxes,linespacing=1.5)
+        for s in (f"{r['site']} {r.get('name','')}",
+                  f"{d['compname']} ({d['comppct_r']}%)  hyd {d['hydgrp'] or '-'}  {d['drainagecl']}",
+                  f"runoff {d['runoff']}  slope {d['slope_r']}%  -> {tier(d['runoff'])} (centroid)"):
+            lines+=wrap(s,30)
+        lines.append("")  # single separator between pieces
+    sx.text(0,1,"\n".join(lines),va="top",ha="left",fontsize=8,transform=sx.transAxes,linespacing=1.45)
     fig.savefig(os.path.join(OUT,"status_map.png"),dpi=140,bbox_inches="tight")
     plt.close(fig)
     print(f"map -> outputs/status_map.png")
