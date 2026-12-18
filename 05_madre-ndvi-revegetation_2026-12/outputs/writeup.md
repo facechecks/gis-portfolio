@@ -65,3 +65,20 @@ greened back, and where is recovery lagging?
   not smoothed.
 - 20 m pixels mix scar edge with unburned fringe; per-pixel classes are indicative,
   not a field-validated revegetation map.
+
+## v1.1 addendum (2026-12-17): severity context + terrain controls
+
+- **dNBR severity cross-check** (36 scenes, B8A+B12, three windows: pre-fire 2024,
+  immediate 2025, extended 2026; unburned-ground offset +0.068; Key & Benson classes):
+  the fire was **low-to-moderate severity** — median dNBR 0.15, p90 0.41, and only
+  0.03% of scar pixels exceed the 0.66 high-severity threshold. There is no meaningful
+  high-severity class to explain the T11SKU lag.
+- **Terrain controls** (Copernicus GLO-30 DEM): recovery is cleanest along **aspect** —
+  north-facing 78% recovered vs south-facing 70% — consistent with the north tiles doing
+  better in v1.0. Slope gradient is weak (81% / 75% / 75% for 0–15 / 15–30 / >30 degrees).
+- **Caveat:** recovery-vs-severity is non-monotonic (low 77% < mod-high 87%), and unburned
+  islands inside the mask classify 78% recovered — the -0.05 recovery threshold sits inside
+  seasonal noise, so class percentages are indicative, not precise.
+- Figures: `outputs/figures/dnbr_severity.png`, `stratification.png`; stats:
+  `outputs/stats/dnbr_stratify_stats.json`. Harmonic/LandTrendr fitting skipped (user
+  decision, link speed) — it needs no new downloads if revisited.

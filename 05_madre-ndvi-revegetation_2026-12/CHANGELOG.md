@@ -22,3 +22,14 @@
   convention); README.txt status flipped to v1.0 COMPLETE; toolbox STATUS + portfolio
   table + root README row 5 flipped.
 - Remaining: repo assembly (HOLD until P06).
+
+## 2026-12-17 — v1.1: dNBR severity cross-check + slope/aspect stratification
+- dnbr_stratify.py (new): 36 scenes (B8A+B12 range reads, 3 per tile x base/immediate/extended
+  windows) -> dNBR with unburned offset +0.068, Key & Benson severity classes; Copernicus
+  GLO-30 DEM -> slope/aspect; recovery stratified by severity, slope bins, aspect (north vs south).
+- Findings: fire was low-to-mod severity (>0.66 = 0.03% of scar pixels); aspect is the cleanest
+  terrain control (north 78% vs south 70% recovered); slope gradient weak; recovery-vs-severity
+  non-monotonic — the -0.05 recovery threshold sits inside seasonal noise (unburned islands 78%).
+- Figures: outputs/figures/dnbr_severity.png, stratification.png. Stats: dnbr_stratify_stats.json.
+- Harmonic/LandTrendr fit SKIPPED by user decision (link speed); needs no downloads if revisited.
+- Toolboxes (p05 + portfolio) updated before starting, per user. Four QA bugs fixed (see QA.md).

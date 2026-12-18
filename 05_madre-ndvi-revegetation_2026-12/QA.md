@@ -53,3 +53,21 @@
   2025-07-02, 80,779 ac, contained 2025-07-26 — consistent with the Jul-Aug 2025
   anomaly drop. Residual risk: 2025-09 gap and 2026-02 control gap left open (documented
   in writeup limitations).
+
+## 2026-12-17 — v1.1: dNBR severity cross-check + slope/aspect stratification
+- Benchmarking vs published studies (Bright 2019 LandTrendr; Gülci 2025 dNBR+classes) showed
+  two gap-closers worth doing; harmonic fit SKIPPED by user decision (needs no downloads —
+  revisit if wanted). Toolboxes (p05 + portfolio) updated BEFORE starting, per user.
+- dnbr_stratify.py: NBR = (B8A-B12)/(B8A+B12) on sentinel-cogs 20m COGs, 36 scenes
+  (3 per tile x windows base 2024 / immediate 2025 / extended 2026), offset +0.068 from
+  unburned ground in scar bbox; Key & Benson classes verified against TechnicalGIS tutorial.
+  DEM = Copernicus GLO-30 (cop-dem-glo-30) 4 tiles -> slope/aspect at 30m. One 32611 grid.
+- QA bugs found+fixed (4): ES ids drop the T prefix (tile match failed -> 0 scenes); DEM needs
+  AWS_NO_SIGN_REQUEST=YES + window in 4326 (not UTM); burn mask must be to_crs(32611) before
+  rasterize (empty mask -> empty stats); ndvi_med got full dates vs month prefixes (all-NaN delta).
+- Result: fire was low-to-mod severity (p50 0.15, p90 0.41, >0.66 = 0.03%; 0% high class).
+  Recovery by severity non-monotonic (low 77% < mod-high 87%) — unburned islands at 78% show
+  the -0.05 threshold sits inside seasonal noise; high-severity bar (12%) rests on ~0.03% of
+  pixels, not meaningful. Slope gradient weak (81/75/75); aspect clean: north 78% vs south 70%.
+  Figures QA'd by eye: dnbr_severity.png, stratification.png.
+- Stats: outputs/stats/dnbr_stratify_stats.json. README/CHANGELOG/toolboxes flipped.

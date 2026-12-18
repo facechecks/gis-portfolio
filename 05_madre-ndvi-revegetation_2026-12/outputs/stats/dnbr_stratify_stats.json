@@ -1,0 +1,34 @@
+{
+ "offset": 0.06768476299475878,
+ "grid": [
+  3387,
+  3593
+ ],
+ "severity_class_pct": {
+  "enh-hi": 0.8,
+  "enh-lo": 4.3,
+  "unburned": 28.9,
+  "low": 36.3,
+  "mod-low": 22.3,
+  "mod-high": 7.5,
+  "high": 0.0
+ },
+ "recovery_by_severity": {
+  "enh-hi": 95.7,
+  "enh-lo": 99.1,
+  "unburned": 78.2,
+  "low": 76.6,
+  "mod-low": 83.4,
+  "mod-high": 86.8,
+  "high": 12.2
+ },
+ "recovery_by_slope": {
+  "0-15deg": 80.6,
+  "15-30deg": 74.9,
+  "30-90deg": 74.8
+ },
+ "recovery_by_aspect": {
+  "north": 77.6,
+  "south": 69.6
+ }
+}
