@@ -10,6 +10,9 @@ OUT=os.path.join(ROOT,"outputs"); UA={"User-Agent":"portfolio-gis/0.1"}
 GAUGES={"11136800":(-120.2285,35.0219),"11136710":(-119.9595,35.0561),
         "11138500":(-120.1672,34.8400),"11136600":(-119.5573,34.8208)}
 stats=json.load(open(os.path.join(OUT,"exceedance_stats.json")))
+soil={}
+try: soil=json.load(open(os.path.join(OUT,"raw","soil_context.json")))
+except Exception: pass
 today=dt.date.today()
 KNOWN_GAP={"11138500"}  # record ended 2026-02-26; NO DATA expected, not an error
 start=(today-dt.timedelta(days=30)).isoformat()
@@ -113,7 +116,8 @@ try:
     import matplotlib.pyplot as plt
     COLORS={"BELOW T2":"#2ca02c","ALERT >=T2":"#ff7f0e","ALERT >=T5":"#d62728",
             "DRY/NO VALUE":"#7f7f7f","NO DATA":"#7f7f7f"}
-    fig,ax=plt.subplots(figsize=(10,8))
+    fig=plt.figure(figsize=(14,8))          # widened: map left, soil panel right
+    ax=fig.add_axes([0.06,0.08,0.60,0.84])
     # regional basemap (background noise): muted hillshade under everything
     bm_path=os.path.join(OUT,"basemap.png")
     if os.path.exists(bm_path):
@@ -140,12 +144,27 @@ try:
         if rr and "max_mm" in rr:
             ax.annotate(f"rain {rr['verdict']}",(lon,lat),textcoords="offset points",xytext=(9,-22),fontsize=7,color="#444")
     panel="  |  ".join(f"{r['site']} {r['verdict']}" for r in rain_rows)
-    ax.text(0.01,0.01,"rain triggers (1/6/24h): "+panel,transform=ax.transAxes,fontsize=7,va="bottom",ha="left")
-    ax.set_title(f"Flash-flood watch — {today.isoformat()}: {'ALERT' if alert else 'normal'}\n"
+    fig.text(0.06,0.015,"rain triggers (1/6/24h): "+panel,fontsize=7,va="bottom",ha="left")
+    fig.suptitle(f"Flash-flood watch — {today.isoformat()}: {'ALERT' if alert else 'normal'}\n"
                  "green below T2 | orange >=T2 | red >=T5 | gray no value / no data\n"
                  "T2/T5 = flow exceeded on average every 2/5 years (per-gage Gumbel fit; values in report.md)\n"
-                 "rain: 1h vs 32.4 mm fire-specific (Madre PWFDF v1.0 median) | 6/24h vs Cannon 2011 (indicative)")
+                 "rain: 1h vs 32.4 mm fire-specific (Madre PWFDF v1.0 median) | 6/24h vs Cannon 2011 (indicative)",
+                 fontsize=11, y=0.99)
     ax.set_xlabel("lon"); ax.set_ylabel("lat")
+    # soil context panel in the right whitespace (SSURGO via SDA; qualitative)
+    sx=fig.add_axes([0.70,0.06,0.28,0.78]); sx.axis("off")  # top 0.84: clear of suptitle
+    def tier(rc): return "RESPONSIVE" if rc in ("Very high","High") else "BUFFERED"
+    lines=["SOIL CONTEXT — SSURGO via USDA SDA","(pre-fire; centroid bias: point unit,","not basin mean; qualitative only)",""]
+    for r in rows:
+        sc=soil.get(r["site"])
+        if not sc:
+            lines.append(f"{r['site']}: no soil record"); continue
+        d=sc["dominant"]
+        lines.append(f"{r['site']} {r.get('name','')}")
+        lines.append(f"  {d['compname']} ({d['comppct_r']}%)  hyd {d['hydgrp'] or '-'}  {d['drainagecl']}")
+        lines.append(f"  runoff {d['runoff']}  slope {d['slope_r']}%  -> {tier(d['runoff'])} (centroid)")
+        lines.append("")
+    sx.text(0,1,"\n".join(lines),va="top",ha="left",fontsize=8,transform=sx.transAxes,linespacing=1.6)
     fig.savefig(os.path.join(OUT,"status_map.png"),dpi=140,bbox_inches="tight")
     plt.close(fig)
     print(f"map -> outputs/status_map.png")

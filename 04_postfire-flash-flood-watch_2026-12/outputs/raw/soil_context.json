@@ -1,0 +1,58 @@
+{
+ "11136800": {
+  "mukey": "3027894",
+  "dominant": {
+   "compname": "Corducci",
+   "comppct_r": "50",
+   "majcompflag": "Yes",
+   "taxpartsize": "not used",
+   "hydgrp": "A",
+   "drainagecl": "Somewhat excessively drained",
+   "runoff": "Very low",
+   "slope_r": "2"
+  },
+  "n_components": 6
+ },
+ "11136710": {
+  "mukey": "3027896",
+  "dominant": {
+   "compname": "Corducci",
+   "comppct_r": "50",
+   "majcompflag": "Yes",
+   "taxpartsize": "not used",
+   "hydgrp": "A",
+   "drainagecl": "Somewhat excessively drained",
+   "runoff": "Very low",
+   "slope_r": "2"
+  },
+  "n_components": 6
+ },
+ "11138500": {
+  "mukey": "457501",
+  "dominant": {
+   "compname": "Sedimentary rock land",
+   "comppct_r": "40",
+   "majcompflag": "Yes",
+   "taxpartsize": "",
+   "hydgrp": "",
+   "drainagecl": "Excessively drained",
+   "runoff": "Very high",
+   "slope_r": "60"
+  },
+  "n_components": 3
+ },
+ "11136600": {
+  "mukey": "465305",
+  "dominant": {
+   "compname": "Orthents",
+   "comppct_r": "60",
+   "majcompflag": "Yes",
+   "taxpartsize": "",
+   "hydgrp": "A",
+   "drainagecl": "Well drained",
+   "runoff": "Low",
+   "slope_r": "8"
+  },
+  "n_components": 2
+ }
+}

@@ -58,6 +58,11 @@ the regional number is a conservative floor, the assessment bar is the design
 value for this burn scar. No fire-specific long-duration bars exist, so 6/24h
 stay regional (Cannon A = 0.4·D^0.5 in, inches per USGS charts).
 
+Status map (v1.3): widened figure, map shifted left, soil context panel in the
+right whitespace — SSURGO dominant component per site via USDA SDA (hydrologic
+group, drainage, runoff class, slope -> responsive/buffered at centroid).
+Qualitative only; pre-fire; centroid bias stated in the panel header.
+
 Any window crossing its bar sets `rain_alert` -> overall alert + exit 1.
 Surfaces in log lines (max vs threshold per window), watch_status.json
 (`rain_alert`/`rainfall`), map title line, per-dot sublabels, bottom panel.
