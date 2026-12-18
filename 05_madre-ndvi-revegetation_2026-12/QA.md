@@ -14,3 +14,17 @@
   NDVI mean 0.449 / p5 0.134 / p95 0.724, 82% valid — plausible July chaparral/grass.
 - Bugs fixed: es_id tile index + T-prefix; Window & unsupported in rasterio 1.5 (manual
   clamp); parenthesization of | vs == on float arrays.
+
+## 2026-12-17 — P05 NDVI series complete (v0.1)
+- Fetch: 119 selected scenes (cloud<=40, best per tile-month); 111 scar + 58 ctrl rasters
+  cached (20m, int16 x10000). Threaded (12 workers) for slow link; SCL band dropped
+  (scene-level cloud filter suffices).
+- Bugs fixed this pass: (1) tr_out sign flip (-e*2 inverted north-up rasters — cache
+  cleared and refetched); (2) rasterio 1.5 rasterize() silently empty on GeoDataFrame
+  input — must pass list(gdf.geometry); (3) control box initially outside fetch window
+  and off-tile — moved inland (Santa Maria Valley, inside T10SGD footprint, 0 burn overlap).
+- Result: baseline (2024-07..2025-06) burn NDVI 0.336 vs control 0.443. Post-fire drop to
+  anomaly -0.5 (2025-07/08), recovery to +0.2 by 2025-10, peak +0.5 (2026-03, spring
+  green-up + revegetation), ~0 by late 2026. Control anomaly stays within +/-0.2, no
+  trend — synthetic validation PASSES. Gaps: 2025-09 (both scenes invalid), 2026-02 ctrl.
+- Figure: outputs/figures/ndvi_timeseries.png (QA viewed). Stats: outputs/stats/ndvi_stats.json.

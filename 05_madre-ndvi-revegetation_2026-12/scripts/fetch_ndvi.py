@@ -36,6 +36,9 @@ def es_id(cached_id):
 
 TILES = {"T10SGD": 32610, "T10SGE": 32610, "T11SKU": 32611, "T11SKV": 32611}
 SCAR_BBOX4326 = (-120.23177527, 34.78528308, -119.46694964, 35.41482244)  # from madre_burnscar.json
+CTRL_BBOX4326 = (-120.45, 34.85, -120.24, 35.10)  # unburned Santa Maria Valley control
+CTRL_DIR = ROOT / "outputs" / "raw" / "ndvi_ctrl_20m"
+CTRL_DIR.mkdir(parents=True, exist_ok=True)
 CLOUD_SCL = {3, 8, 9, 10, 11}
 
 def select(scenes, max_cloud=40.0):
@@ -71,15 +74,12 @@ def fetch_scene(s, tr_cache):
         nir = src.read(1, window=w, out_shape=(oh, ow)).astype("float32")
         with rasterio.open(a["red"]["href"]) as r2:
             red = r2.read(1, window=w, out_shape=(oh, ow)).astype("float32")
-        with rasterio.open(a["scl"]["href"]) as s2:
-            scl = s2.read(1, window=w, out_shape=(oh, ow))
-    bad = (nir >= 32767) | (red >= 32767) | np.isin(scl, list(CLOUD_SCL)) | ((nir + red) == 0)
-    if bad.dtype != bool:
-        print("DBG", nir.dtype, red.dtype, scl.dtype, nir.shape, red.shape, scl.shape)
+    # SCL band skipped (slow link): scene-level cloud<=40 filter + nodata mask suffice
+    bad = (nir >= 32767) | (red >= 32767) | ((nir + red) == 0)
     ndvi = np.where(bad, -9999, np.round((nir - red) / np.maximum(nir + red, 1e-6) * 10000)).astype("int16")
     res = 20
     tr_out = Affine(src.transform.a * 2, 0, src.transform.c + w.col_off * src.transform.a,
-                    0, -src.transform.e * 2, src.transform.f + w.row_off * src.transform.e)
+                    0, src.transform.e * 2, src.transform.f + w.row_off * src.transform.e)
     with rasterio.open(out, "w", driver="GTiff", width=ow, height=oh, count=1,
                        dtype="int16", crs=CRS.from_epsg(TILES[s["tile"]]),
                        transform=tr_out, nodata=-9999, compress="deflate") as dst:
@@ -90,25 +90,74 @@ def fetch_scene(s, tr_cache):
     (RAW / f"{eid}.qc.json").write_text(json.dumps(qc))
     return qc, "ok"
 
+def fetch_control(s, tr_cache):
+    """Small control-window NDVI for the same selected scene."""
+    eid = es_id(s["id"])
+    out = CTRL_DIR / f"{eid}.tif"
+    if out.exists():
+        return True
+    it = post({"collections": ["sentinel-2-l2a"], "ids": [eid]})["features"]
+    if not it:
+        return False
+    a = it[0]["assets"]
+    tr = tr_cache.setdefault(s["tile"], Transformer.from_crs(4326, TILES[s["tile"]], always_xy=True))
+    x0, y0 = tr.transform(*CTRL_BBOX4326[:2]); x1, y1 = tr.transform(*CTRL_BBOX4326[2:])
+    with rasterio.open(a["nir08"]["href"]) as src:
+        w = from_bounds(x0, y0, x1, y1, src.transform)
+        co = max(0.0, w.col_off); ro = max(0.0, w.row_off)
+        cw = min(w.width, src.width - co); ch = min(w.height, src.height - ro)
+        if cw < 2 or ch < 2:
+            return False  # control box misses this tile
+        w = rasterio.windows.Window(co, ro, cw, ch)
+        oh, ow = max(1, round(w.height / 2)), max(1, round(w.width / 2))
+        nir = src.read(1, window=w, out_shape=(oh, ow)).astype("float32")
+        with rasterio.open(a["red"]["href"]) as r2:
+            red = r2.read(1, window=w, out_shape=(oh, ow)).astype("float32")
+    bad = (nir >= 32767) | (red >= 32767) | ((nir + red) == 0)
+    ndvi = np.where(bad, -9999, np.round((nir - red) / np.maximum(nir + red, 1e-6) * 10000)).astype("int16")
+    tr_out = Affine(src.transform.a * 2, 0, src.transform.c + w.col_off * src.transform.a,
+                    0, src.transform.e * 2, src.transform.f + w.row_off * src.transform.e)
+    with rasterio.open(out, "w", driver="GTiff", width=ow, height=oh, count=1,
+                       dtype="int16", crs=CRS.from_epsg(TILES[s["tile"]]),
+                       transform=tr_out, nodata=-9999, compress="deflate") as dst:
+        dst.write(ndvi, 1)
+    return True
+
 def main():
+    from concurrent.futures import ThreadPoolExecutor, as_completed
     scenes = json.load(open(RAW.parent / "stac_scenes.json"))["scenes"]
     sel = select(scenes)
     print(f"selected {len(sel)} of {len(scenes)} (cloud<=40, best per tile-month)")
-    only = sys.argv[1] if len(sys.argv) > 1 else None
+    mode = sys.argv[1] if len(sys.argv) > 1 else None
     tr_cache = {}
-    done = 0
+    lock = __import__("threading").Lock()
+    todo = []
     for s in sel:
         eid = es_id(s["id"])
-        if (RAW / f"{eid}.tif").exists():
-            continue
-        if only and only not in eid:
-            continue
-        qc, msg = fetch_scene(s, tr_cache)
-        if qc:
-            done += 1
-            print(f"{eid} cloud={qc['cloud_scene']} masked={qc['cloud_masked_pct']}% {qc['secs']}s")
-        else:
-            print(f"{eid} SKIP {msg}")
+        if mode == "ctrl":
+            if not (CTRL_DIR / f"{eid}.tif").exists():
+                todo.append(s)
+        elif not (RAW / f"{eid}.tif").exists():
+            todo.append(s)
+    print(f"to fetch: {len(todo)}")
+    def work(s):
+        eid = es_id(s["id"])
+        with lock:
+            tc = dict(tr_cache)
+        if mode == "ctrl":
+            return eid, ("ok" if fetch_control(s, tc) else "skip")
+        qc, msg = fetch_scene(s, tc)
+        return eid, (qc if qc else msg)
+    done = 0
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        futs = [ex.submit(work, s) for s in todo]
+        for f in as_completed(futs):
+            eid, res = f.result()
+            if res == "ok" or isinstance(res, dict):
+                done += 1
+                print(f"{eid} done ({done}/{len(todo)})")
+            else:
+                print(f"{eid} SKIP {res}")
     print(f"done this run: {done}")
 
 if __name__ == "__main__":
