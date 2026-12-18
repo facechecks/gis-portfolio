@@ -10,6 +10,17 @@ watch runner tested live, run_watch.bat works, Windows Task Scheduler entry
 workflow staged (.github/workflows/watch.yml) — deploy HOLD with repo strategy.
 Fire anchor: Madre Fire, discovered 2025-07-02, 80,779 ac (CAL FIRE).
 
+RAIN TRIGGER THRESHOLDS — HYBRID PROVENANCE (adopted 2026-12-17):
+  1h  = 32.4 mm  FIRE-SPECIFIC: Madre PWFDF v1.0 median R60_50 (USGS ScienceBase
+        item 6877ae1ad4be025a49208c2e, CC0; cached outputs/raw/
+        madre_median_thresholds.csv). 50% level chosen over 75% (43.5 mm).
+        PWFDF 15/30-min bars not evaluable — Open-Meteo precip is hourly.
+  6h  = 24.8 mm  REGIONAL: Cannon et al. (2011) San Gabriel Magnitude-I lower
+  24h = 49.7 mm           bound (A = 0.4*D^0.5 in). No fire-specific long-duration
+        bars exist, so 6/24h stay regional; layer flagged INDICATIVE.
+  Context: fire-specific 1h bar is ~3x the regional 1h lower bound (10.2 mm).
+  Full table + caveats: outputs/writeup.md ("Rainfall trigger layer" section).
+
 GAGES (4 of 7 candidates; others dropped — verified no 00060 records):
   11136800 Cuyama R bl Buckhorn Cyn   886 km2  anchor    2005-2026 unbroken
   11136600 Santa Barbara Cyn          41 km2   anchor    2009-2026 unbroken
