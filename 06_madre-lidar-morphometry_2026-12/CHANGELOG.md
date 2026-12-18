@@ -12,3 +12,15 @@
   class 2, per-zone geoid delta); facts verified (class semantics, geoid API, coord
   ranges); scripts/derive_dems.py written but NOT run — three TODOs logged in toolbox
   before first execution (common diff grid, morph transform, dead placeholder).
+- 2026-12-18: derive_dems.py TODOs fixed + FIRST RUN COMPLETE (2 min): per-zone COMMON
+  grid across epochs (diff well-defined), real transforms on morph/diff rasters, dead
+  ALB placeholder replaced by verified Conus Albers WKT, geoid delta applied pre-write.
+  TWO CRS TRAPS caught by QA before trusting output: (1) ESRI:102009 is NAD83 LCC, NOT
+  Conus Albers — 2018 tiles land ~17° north; fixed with explicit +proj=aea WKT (verified
+  vs zone centroids). (2) Zone A modern tiles are UTM 10N (10SGD names, VPC proj:wkt2,
+  CM -123), not 32611 — per-tile CRS now read from VPC proj:wkt2. Missing tile
+  w2127n1596 (zone C) found by file check — existed under B/, copied to C/ (44/44 on disk).
+  lazrs LAZ backend installed into system Python. Outputs: 7 DEMs + 2 difference DEMs
+  (A: 0.145 km² overlap, mean -0.014 m, std 0.228; B: 0.327 km² overlap, mean +0.004 m,
+  std 0.213 — both noise-level, no detectable topographic change at 1 m), slope/rough
+  per epoch/zone + morph_stats.json + dem_qa_{A,B,C}.png (visual QA'd).

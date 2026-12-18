@@ -9,3 +9,6 @@ __pycache__/
 # raw LiDAR + STAC caches — reproducible via scripts (download_laz.py / select_tiles.py)
 *.laz
 *.vpc
+# derived 1 m rasters — reproducible via derive_dems.py (stats/figures/logs kept)
+06_madre-lidar-morphometry_2026-12/outputs/dems/*.tif
+06_madre-lidar-morphometry_2026-12/outputs/morph/*.tif

@@ -1,0 +1,59 @@
+zone A: N12B=-33.683 N18=-33.686 delta=-0.0030 m
+zone A common grid: 3733x4546 origin=(224312.0,3880921.5)
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2148n1601.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2148n1602.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2149n1599.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2149n1600.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2149n1601.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2149n1602.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2150n1599.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2150n1600.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2150n1601.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2150n1602.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2151n1601.laz
+zone A 2018: {'coverage': 0.35230419550296876, 'slope_mean': 24.169849395751953, 'slope_p95': 45.5679931640625, 'rough_mean': 1.0984289646148682, 'elev_mean': 1055.598876953125, 'elev_min': 596.9550170898438, 'elev_max': 1498.18994140625, 'npts': 13904704, 'geoid_delta': -0.0030000000000001137}
+tile done: USGS_LPC_CA_CaliforniaGaps_B23_10SGD772877.laz
+tile done: USGS_LPC_CA_CaliforniaGaps_B23_10SGD772878.laz
+tile done: USGS_LPC_CA_CaliforniaGaps_B23_10SGD773877.laz
+tile done: USGS_LPC_CA_CaliforniaGaps_B23_10SGD773878.laz
+zone A 2023b: {'coverage': 0.07182406260190646, 'slope_mean': 27.712339401245117, 'slope_p95': 45.46141815185547, 'rough_mean': 1.0935250520706177, 'elev_mean': 1201.64111328125, 'elev_min': 978.9058837890625, 'elev_max': 1446.89697265625, 'npts': 7260465, 'geoid_delta': -0.0030000000000001137}
+zone A diff: {'mean': -0.013590077869594097, 'std': 0.228231281042099, 'p1': -0.77294921875, 'p99': 0.5386596918106079, 'n': 145116, 'n_both': 145116}
+zone B: N12B=-33.517 N18=-33.494 delta=0.0230 m
+zone B common grid: 3966x4515 origin=(249043.5,3883009.7)
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2124n1596.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2124n1597.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2125n1596.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2125n1597.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2126n1596.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2126n1597.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2126n1598.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2127n1596.laz
+zone B 2018: {'coverage': 0.4038448629519241, 'slope_mean': 32.50692367553711, 'slope_p95': 45.33464431762695, 'rough_mean': 1.295274019241333, 'elev_mean': 1080.4267578125, 'elev_min': 843.4000244140625, 'elev_max': 1359.550048828125, 'npts': 26582020, 'geoid_delta': 0.02300000000000324}
+tile done: USGS_LPC_CA_CaliforniaGaps_B23_11SKU250880.laz
+tile done: USGS_LPC_CA_CaliforniaGaps_B23_11SKU250881.laz
+tile done: USGS_LPC_CA_CaliforniaGaps_B23_11SKU250882.laz
+tile done: USGS_LPC_CA_CaliforniaGaps_B23_11SKU251880.laz
+tile done: USGS_LPC_CA_CaliforniaGaps_B23_11SKU251881.laz
+tile done: USGS_LPC_CA_CaliforniaGaps_B23_11SKU251882.laz
+tile done: USGS_LPC_CA_CaliforniaGaps_B23_11SKU252881.laz
+tile done: USGS_LPC_CA_CaliforniaGaps_B23_11SKU252882.laz
+zone B 2023: {'coverage': 0.3208360767520603, 'slope_mean': 26.376493453979492, 'slope_p95': 43.54384231567383, 'rough_mean': 1.0263011455535889, 'elev_mean': 890.3331298828125, 'elev_min': 750.85302734375, 'elev_max': 1168.123046875, 'npts': 41011251, 'geoid_delta': 0.02300000000000324}
+zone B diff: {'mean': 0.0044803316704928875, 'std': 0.213163360953331, 'p1': -0.5214282274246216, 'p99': 0.5469970703125, 'n': 326974, 'n_both': 326974}
+zone C: N12B=-33.505 N18=-33.481 delta=0.0240 m
+zone C common grid: 3956x4764 origin=(246091.6,3881636.2)
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2127n1595.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2127n1596.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2127n1597.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2127n1598.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2128n1595.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2128n1596.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2128n1597.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2128n1598.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2129n1595.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2129n1596.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2129n1597.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2129n1598.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2130n1595.laz
+tile done: USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2130n1596.laz
+zone C 2018: {'coverage': 0.6693708989480422, 'slope_mean': 30.076099395751953, 'slope_p95': 46.271297454833984, 'rough_mean': 1.1999852657318115, 'elev_mean': 1066.8800048828125, 'elev_min': 647.2100219726562, 'elev_max': 1557.550048828125, 'npts': 47610346, 'geoid_delta': 0.02400000000000091}
+ALL DONE
