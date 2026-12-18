@@ -1,0 +1,2 @@
+OK A/2018 USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2148n1601 23.9 MB
+DONE ok=43 skip=1 fail=0

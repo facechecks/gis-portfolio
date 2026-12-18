@@ -1,0 +1,95 @@
+{
+ "A": {
+  "centroid": [
+   -120.0009,
+   35.0129
+  ],
+  "steep_km2": 1.06,
+  "epochs": [
+   "2018",
+   "2023b"
+  ],
+  "tiles": {
+   "2018": [
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2148n1601",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2148n1602",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2149n1599",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2149n1600",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2149n1601",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2149n1602",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2150n1599",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2150n1600",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2150n1601",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2150n1602",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2151n1601"
+   ],
+   "2023b": [
+    "USGS_LPC_CA_CaliforniaGaps_B23_10SGD772877",
+    "USGS_LPC_CA_CaliforniaGaps_B23_10SGD772878",
+    "USGS_LPC_CA_CaliforniaGaps_B23_10SGD773877",
+    "USGS_LPC_CA_CaliforniaGaps_B23_10SGD773878"
+   ]
+  }
+ },
+ "B": {
+  "centroid": [
+   -119.7287,
+   35.0402
+  ],
+  "steep_km2": 0.48,
+  "epochs": [
+   "2018",
+   "2023"
+  ],
+  "tiles": {
+   "2018": [
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2124n1596",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2124n1597",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2125n1596",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2125n1597",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2126n1596",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2126n1597",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2126n1598",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2127n1596"
+   ],
+   "2023": [
+    "USGS_LPC_CA_CaliforniaGaps_B23_11SKU250880",
+    "USGS_LPC_CA_CaliforniaGaps_B23_11SKU250881",
+    "USGS_LPC_CA_CaliforniaGaps_B23_11SKU250882",
+    "USGS_LPC_CA_CaliforniaGaps_B23_11SKU251880",
+    "USGS_LPC_CA_CaliforniaGaps_B23_11SKU251881",
+    "USGS_LPC_CA_CaliforniaGaps_B23_11SKU251882",
+    "USGS_LPC_CA_CaliforniaGaps_B23_11SKU252881",
+    "USGS_LPC_CA_CaliforniaGaps_B23_11SKU252882"
+   ]
+  }
+ },
+ "C": {
+  "centroid": [
+   -119.7608,
+   35.0256
+  ],
+  "steep_km2": 1.38,
+  "epochs": [
+   "2018"
+  ],
+  "tiles": {
+   "2018": [
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2127n1595",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2127n1596",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2127n1597",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2127n1598",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2128n1595",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2128n1596",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2128n1597",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2128n1598",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2129n1595",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2129n1596",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2129n1597",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2129n1598",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2130n1595",
+    "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2130n1596"
+   ]
+  }
+ }
+}

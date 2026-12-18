@@ -5,3 +5,7 @@ __pycache__/
 
 # studio sandbox artifacts
 .unsloth_sandbox_remap.json
+
+# raw LiDAR + STAC caches — reproducible via scripts (download_laz.py / select_tiles.py)
+*.laz
+*.vpc

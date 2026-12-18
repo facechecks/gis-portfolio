@@ -1,0 +1,582 @@
+{
+ "threshold_deg": 30.0,
+ "min_area_km2": 0.15,
+ "clusters": [
+  {
+   "id": 3002,
+   "area_km2": 1.82,
+   "centroid_px": [
+    184,
+    805
+   ],
+   "lonlat": [
+    -120.0092,
+    35.0238
+   ],
+   "aspect_deg": 133.0
+  },
+  {
+   "id": 2142,
+   "area_km2": 1.5,
+   "centroid_px": [
+    107,
+    690
+   ],
+   "lonlat": [
+    -120.0356,
+    35.0542
+   ],
+   "aspect_deg": 123.0
+  },
+  {
+   "id": 3111,
+   "area_km2": 1.38,
+   "centroid_px": [
+    940,
+    820
+   ],
+   "lonlat": [
+    -119.7608,
+    35.0256
+   ],
+   "aspect_deg": 261.0
+  },
+  {
+   "id": 3315,
+   "area_km2": 1.06,
+   "centroid_px": [
+    208,
+    846
+   ],
+   "lonlat": [
+    -120.0009,
+    35.0129
+   ],
+   "aspect_deg": 302.0
+  },
+  {
+   "id": 1,
+   "area_km2": 0.83,
+   "centroid_px": [
+    6,
+    206
+   ],
+   "lonlat": [
+    -120.0737,
+    35.1841
+   ],
+   "aspect_deg": 270.0
+  },
+  {
+   "id": 2676,
+   "area_km2": 0.78,
+   "centroid_px": [
+    146,
+    746
+   ],
+   "lonlat": [
+    -120.0223,
+    35.0394
+   ],
+   "aspect_deg": 311.0
+  },
+  {
+   "id": 2937,
+   "area_km2": 0.73,
+   "centroid_px": [
+    906,
+    780
+   ],
+   "lonlat": [
+    -119.7723,
+    35.0362
+   ],
+   "aspect_deg": 156.0
+  },
+  {
+   "id": 1458,
+   "area_km2": 0.67,
+   "centroid_px": [
+    1217,
+    708
+   ],
+   "lonlat": [
+    -119.6707,
+    35.0579
+   ],
+   "aspect_deg": 90.0
+  },
+  {
+   "id": 3245,
+   "area_km2": 0.64,
+   "centroid_px": [
+    1114,
+    827
+   ],
+   "lonlat": [
+    -119.7035,
+    35.025
+   ],
+   "aspect_deg": 221.0
+  },
+  {
+   "id": 2053,
+   "area_km2": 0.56,
+   "centroid_px": [
+    74,
+    648
+   ],
+   "lonlat": [
+    -120.0469,
+    35.0653
+   ],
+   "aspect_deg": 84.0
+  },
+  {
+   "id": 3523,
+   "area_km2": 0.45,
+   "centroid_px": [
+    256,
+    872
+   ],
+   "lonlat": [
+    -119.9849,
+    35.0063
+   ],
+   "aspect_deg": 300.0
+  },
+  {
+   "id": 2838,
+   "area_km2": 0.41,
+   "centroid_px": [
+    158,
+    764
+   ],
+   "lonlat": [
+    -120.0181,
+    35.0347
+   ],
+   "aspect_deg": 60.0
+  },
+  {
+   "id": 2569,
+   "area_km2": 0.34,
+   "centroid_px": [
+    867,
+    726
+   ],
+   "lonlat": [
+    -119.7856,
+    35.0505
+   ],
+   "aspect_deg": 213.0
+  },
+  {
+   "id": 3024,
+   "area_km2": 0.33,
+   "centroid_px": [
+    1087,
+    795
+   ],
+   "lonlat": [
+    -119.7127,
+    35.0335
+   ],
+   "aspect_deg": 57.0
+  },
+  {
+   "id": 3344,
+   "area_km2": 0.32,
+   "centroid_px": [
+    255,
+    839
+   ],
+   "lonlat": [
+    -119.9855,
+    35.0152
+   ],
+   "aspect_deg": 25.0
+  },
+  {
+   "id": 3483,
+   "area_km2": 0.3,
+   "centroid_px": [
+    987,
+    870
+   ],
+   "lonlat": [
+    -119.7449,
+    35.0125
+   ],
+   "aspect_deg": 265.0
+  },
+  {
+   "id": 2925,
+   "area_km2": 0.29,
+   "centroid_px": [
+    1056,
+    775
+   ],
+   "lonlat": [
+    -119.7231,
+    35.0387
+   ],
+   "aspect_deg": 105.0
+  },
+  {
+   "id": 2720,
+   "area_km2": 0.22,
+   "centroid_px": [
+    875,
+    748
+   ],
+   "lonlat": [
+    -119.7828,
+    35.0446
+   ],
+   "aspect_deg": 295.0
+  },
+  {
+   "id": 3586,
+   "area_km2": 0.2,
+   "centroid_px": [
+    214,
+    874
+   ],
+   "lonlat": [
+    -119.9987,
+    35.0054
+   ],
+   "aspect_deg": 65.0
+  },
+  {
+   "id": 1673,
+   "area_km2": 0.19,
+   "centroid_px": [
+    669,
+    572
+   ],
+   "lonlat": [
+    -119.8521,
+    35.0906
+   ],
+   "aspect_deg": 82.0
+  },
+  {
+   "id": 2857,
+   "area_km2": 0.19,
+   "centroid_px": [
+    1022,
+    763
+   ],
+   "lonlat": [
+    -119.7343,
+    35.0417
+   ],
+   "aspect_deg": 89.0
+  },
+  {
+   "id": 3011,
+   "area_km2": 0.19,
+   "centroid_px": [
+    149,
+    787
+   ],
+   "lonlat": [
+    -120.0209,
+    35.0284
+   ],
+   "aspect_deg": 160.0
+  },
+  {
+   "id": 3330,
+   "area_km2": 0.19,
+   "centroid_px": [
+    1150,
+    847
+   ],
+   "lonlat": [
+    -119.6915,
+    35.0199
+   ],
+   "aspect_deg": 296.0
+  },
+  {
+   "id": 3364,
+   "area_km2": 0.18,
+   "centroid_px": [
+    734,
+    848
+   ],
+   "lonlat": [
+    -119.8282,
+    35.0165
+   ],
+   "aspect_deg": 235.0
+  },
+  {
+   "id": 605,
+   "area_km2": 0.17,
+   "centroid_px": [
+    45,
+    391
+   ],
+   "lonlat": [
+    -120.059,
+    35.1345
+   ],
+   "aspect_deg": 147.0
+  },
+  {
+   "id": 607,
+   "area_km2": 0.17,
+   "centroid_px": [
+    59,
+    387
+   ],
+   "lonlat": [
+    -120.0545,
+    35.1357
+   ],
+   "aspect_deg": 315.0
+  },
+  {
+   "id": 840,
+   "area_km2": 0.17,
+   "centroid_px": [
+    245,
+    429
+   ],
+   "lonlat": [
+    -119.9929,
+    35.1259
+   ],
+   "aspect_deg": 344.0
+  },
+  {
+   "id": 1601,
+   "area_km2": 0.17,
+   "centroid_px": [
+    340,
+    563
+   ],
+   "lonlat": [
+    -119.9603,
+    35.0904
+   ],
+   "aspect_deg": 329.0
+  },
+  {
+   "id": 2406,
+   "area_km2": 0.17,
+   "centroid_px": [
+    133,
+    702
+   ],
+   "lonlat": [
+    -120.027,
+    35.0512
+   ],
+   "aspect_deg": 347.0
+  },
+  {
+   "id": 1783,
+   "area_km2": 0.15,
+   "centroid_px": [
+    23,
+    596
+   ],
+   "lonlat": [
+    -120.0642,
+    35.0789
+   ],
+   "aspect_deg": 125.0
+  }
+ ],
+ "picked": [
+  {
+   "id": 3002,
+   "area_km2": 1.82,
+   "centroid_px": [
+    184,
+    805
+   ],
+   "lonlat": [
+    -120.0092,
+    35.0238
+   ],
+   "aspect_deg": 133.0
+  },
+  {
+   "id": 2142,
+   "area_km2": 1.5,
+   "centroid_px": [
+    107,
+    690
+   ],
+   "lonlat": [
+    -120.0356,
+    35.0542
+   ],
+   "aspect_deg": 123.0
+  },
+  {
+   "id": 3111,
+   "area_km2": 1.38,
+   "centroid_px": [
+    940,
+    820
+   ],
+   "lonlat": [
+    -119.7608,
+    35.0256
+   ],
+   "aspect_deg": 261.0
+  },
+  {
+   "id": 1,
+   "area_km2": 0.83,
+   "centroid_px": [
+    6,
+    206
+   ],
+   "lonlat": [
+    -120.0737,
+    35.1841
+   ],
+   "aspect_deg": 270.0
+  },
+  {
+   "id": 1458,
+   "area_km2": 0.67,
+   "centroid_px": [
+    1217,
+    708
+   ],
+   "lonlat": [
+    -119.6707,
+    35.0579
+   ],
+   "aspect_deg": 90.0
+  },
+  {
+   "id": 3245,
+   "area_km2": 0.64,
+   "centroid_px": [
+    1114,
+    827
+   ],
+   "lonlat": [
+    -119.7035,
+    35.025
+   ],
+   "aspect_deg": 221.0
+  },
+  {
+   "id": 1673,
+   "area_km2": 0.19,
+   "centroid_px": [
+    669,
+    572
+   ],
+   "lonlat": [
+    -119.8521,
+    35.0906
+   ],
+   "aspect_deg": 82.0
+  },
+  {
+   "id": 3364,
+   "area_km2": 0.18,
+   "centroid_px": [
+    734,
+    848
+   ],
+   "lonlat": [
+    -119.8282,
+    35.0165
+   ],
+   "aspect_deg": 235.0
+  },
+  {
+   "id": 605,
+   "area_km2": 0.17,
+   "centroid_px": [
+    45,
+    391
+   ],
+   "lonlat": [
+    -120.059,
+    35.1345
+   ],
+   "aspect_deg": 147.0
+  },
+  {
+   "id": 840,
+   "area_km2": 0.17,
+   "centroid_px": [
+    245,
+    429
+   ],
+   "lonlat": [
+    -119.9929,
+    35.1259
+   ],
+   "aspect_deg": 344.0
+  },
+  {
+   "id": 1601,
+   "area_km2": 0.17,
+   "centroid_px": [
+    340,
+    563
+   ],
+   "lonlat": [
+    -119.9603,
+    35.0904
+   ],
+   "aspect_deg": 329.0
+  },
+  {
+   "id": 1783,
+   "area_km2": 0.15,
+   "centroid_px": [
+    23,
+    596
+   ],
+   "lonlat": [
+    -120.0642,
+    35.0789
+   ],
+   "aspect_deg": 125.0
+  }
+ ],
+ "tiles_kept": {
+  "2018": [
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2134n1605",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2128n1597",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2135n1607",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2135n1605",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2152n1610",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2152n1622",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2145n1608",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2128n1596",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2145n1612",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2134n1606",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2143n1608",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2143n1609",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2152n1621",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2144n1609",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2129n1598",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2135n1606",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2124n1596",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2150n1616",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2127n1597",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2147n1612",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2144n1608",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2144n1607",
+   "USGS_LPC_CA_SoCAL_Wildfires_2018_D18_w2129n1597"
+  ],
+  "2023": []
+ }
+}
