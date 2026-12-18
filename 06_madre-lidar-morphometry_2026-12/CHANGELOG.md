@@ -37,3 +37,10 @@
   space: raw curvature is noise-dominated except A_2018 (mean|prof| 63 vs ~36 floor); after
   3 m smoothing A_2018 retains ~4× floor (13.9) — real headscarp-scale curvature signal;
   B/C near floor. Next: presentation figure + writeup pair.
+- 2026-12-18: PRESENTATION FIGURE + WRITEUP PAIR done -> STATUS COMPLETE (v0.3).
+  scripts/presentation_figure.py (cached inputs only) -> outputs/figures/
+  p06_presentation.png: A_2018 DEM, C_2018 slope (mean 29.8 deg), A_2018 3 m-smoothed
+  profile curvature, B difference DEM, curvature-vs-floor bar chart, diff histogram
+  (mean 0.004, std 0.213). Visually QA'd. outputs/writeup.md (technical: question/
+  data/method/results/limitations/files) + writeup_layman.md (plain English; fixed a
+  stray non-English token). README v0.3 COMPLETE.

@@ -34,4 +34,6 @@
 - Honest scale-space result: at native 1 m curvature is noise-dominated except A_2018;
   after 3 m smoothing only A_2018 clearly exceeds the measured floor (~4×). Headscarp
   curvature claims must cite the floor (curv_stats.json), not raw 1 m values.
-- Pending: presentation figure + writeup pair.
+- Presentation figure QA'd (p06_presentation.png: DEM, slope, smoothed curvature,
+  difference DEM, curvature-vs-floor chart, diff histogram — all panels read correctly).
+- Writeup pair done (technical + layman). No pending items; STATUS COMPLETE (v0.3).
