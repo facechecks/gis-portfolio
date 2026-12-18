@@ -30,3 +30,4 @@
 10. Basemap context (2026-12-17) — PASS after extent-order fix: muted terrain
     background, scar (alpha 0.35) and verdict dots (s=160) dominant; axes and
     verdict colors correct.
+- Rainfall layer dry run 2026-12-17: all 4 sites BELOW (0.0 mm across 1/6/24h), alert=False, exit 0. Log lines + JSON block present. Map QA screenshot: 4-line title, per-dot rain sublabels, bottom panel legible, no overlap. SSURGO fpac endpoint returned 0 features -> soil context column pending (documented, not fabricated).

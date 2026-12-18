@@ -58,7 +58,36 @@ for site,(lon,lat) in GAUGES.items():
                  "qualifiers":qual,"T2":q["T2"],"T5":q["T5"],"stale_days":stale,
                  "note":note})
 
-status={"generated":today.isoformat(),"alert":alert,"fetch_error":error,"gages":rows}
+# --- rainfall trigger layer (indicative) ---------------------------------
+# Open-Meteo forecast API (keyless): hourly precip, past 2 days + 3 days forecast.
+# Thresholds: Cannon et al. (2011, Natural Hazards 59:1531-1551) San Gabriel
+# relationships A = 0.4*D^0.5 (Magnitude I lower bound), D in hours, A in inches
+# (unit interpretation per USGS emergency-response charts). INDICATIVE only;
+# empirical regional relationships, not fire-specific — see report.md limits.
+RAIN_MM={1:10.2, 6:24.8, 24:49.7}
+rain_rows=[]; rain_alert=False
+for site,(lon,lat) in GAUGES.items():
+    try:
+        url=(f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}"
+             "&hourly=precipitation&past_days=2&forecast_days=3")
+        d=json.load(urllib.request.urlopen(urllib.request.Request(url,headers=UA),timeout=60))
+        vals=[v if v is not None else 0.0 for v in d["hourly"]["precipitation"]]
+        mx={}
+        for w in (1,6,24):
+            mx[w]=max(sum(vals[i:i+w]) for i in range(len(vals)-w+1))
+        verdict=("EXCEEDED" if any(mx[w]>=RAIN_MM[w] for w in RAIN_MM)
+                 else "APPROACHING" if any(mx[w]>=0.8*RAIN_MM[w] for w in RAIN_MM) else "BELOW")
+        if verdict=="EXCEEDED": rain_alert=True
+        rain_rows.append({"site":site,"verdict":verdict,
+                          "max_mm":{str(w):round(mx[w],1) for w in RAIN_MM},
+                          "threshold_mm":{str(w):RAIN_MM[w] for w in RAIN_MM}})
+    except Exception as e:
+        rain_rows.append({"site":site,"verdict":"FETCH ERROR","error":str(e)})
+    import time; time.sleep(2)
+if rain_alert: alert=True
+
+status={"generated":today.isoformat(),"alert":alert,"fetch_error":error,"rain_alert":rain_alert,
+        "rainfall":rain_rows,"gages":rows}
 json.dump(status,open(os.path.join(OUT,"watch_status.json"),"w"),indent=1)
 with open(os.path.join(OUT,"watch_log.md"),"a") as f:
     f.write(f"\n## {today.isoformat()} — {'ALERT' if alert else 'normal'}\n")
@@ -67,6 +96,13 @@ with open(os.path.join(OUT,"watch_log.md"),"a") as f:
         f.write(f"- {r['site']} {r.get('name','')}: {r['verdict']}"
                 + (f" @ {v} cfs ({r['date']}, {r['approval']})" if v is not None else f" ({r.get('note','')})")
                 + (f" [stale {r['stale_days']}d]" if r.get("stale_days",0)>7 else "")+"\n")
+    for r in rain_rows:
+        if "max_mm" in r:
+            mx=r["max_mm"]; th=r["threshold_mm"]
+            f.write(f"- {r['site']} rain: {r['verdict']} (1h {mx['1']}/{th['1']}, "
+                    f"6h {mx['6']}/{th['6']}, 24h {mx['24']}/{th['24']} mm)\n")
+        else:
+            f.write(f"- {r['site']} rain: {r['verdict']} ({r.get('error','')})\n")
 # verdict-colored status map (re-rendered each run; skipped gracefully if no matplotlib)
 try:
     import matplotlib; matplotlib.use("Agg")
@@ -96,9 +132,15 @@ try:
         ax.scatter(lon,lat,s=160,c=COLORS.get(r["verdict"],"#7f7f7f"),edgecolors="black",linewidths=1.2,zorder=6)
         lab=f"{r['site']}\n{r['verdict']}" + (f"\n{r['value']} cfs" if r["value"] is not None else "")
         ax.annotate(lab,(lon,lat),textcoords="offset points",xytext=(9,-6),fontsize=8)
+        rr=next((x for x in rain_rows if x["site"]==r["site"]),None)
+        if rr and "max_mm" in rr:
+            ax.annotate(f"rain {rr['verdict']}",(lon,lat),textcoords="offset points",xytext=(9,-22),fontsize=7,color="#444")
+    panel="  |  ".join(f"{r['site']} {r['verdict']}" for r in rain_rows)
+    ax.text(0.01,0.01,"rain triggers (1/6/24h): "+panel,transform=ax.transAxes,fontsize=7,va="bottom",ha="left")
     ax.set_title(f"Flash-flood watch — {today.isoformat()}: {'ALERT' if alert else 'normal'}\n"
                  "green below T2 | orange >=T2 | red >=T5 | gray no value / no data\n"
-                 "T2/T5 = flow exceeded on average every 2/5 years (per-gage Gumbel fit; values in report.md)")
+                 "T2/T5 = flow exceeded on average every 2/5 years (per-gage Gumbel fit; values in report.md)\n"
+                 "rain: 1/6/24h totals vs A=0.4·D^0.5 in (Cannon 2011 San Gabriel, indicative)")
     ax.set_xlabel("lon"); ax.set_ylabel("lat")
     fig.savefig(os.path.join(OUT,"status_map.png"),dpi=140,bbox_inches="tight")
     plt.close(fig)

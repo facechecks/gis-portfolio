@@ -59,3 +59,5 @@
 - Scar restored to original alpha 0.2 (outline removed); hillshade stays 0.45.
 - Scar alpha settled at 0.45 (no outline); hillshade 0.45. Both layers equal weight, dots lead.
 - Title gains a definition line: T2/T5 = flow exceeded on avg every 2/5 years (per-gage Gumbel fit).
+- Rainfall trigger layer (watch.py): Open-Meteo hourly precip (past 2d + 3d forecast), rolling 1/6/24h totals vs Cannon et al. (2011) San Gabriel A=0.4*D^0.5 in (Magnitude I lower bound; inches per USGS charts). INDICATIVE. Verdicts EXCEEDED/APPROACHING/BELOW; rain_alert feeds alert + exit code; log lines, JSON block (rain_alert/rainfall), map title line + per-dot sublabel + bottom panel.
+- Soil-type evaluation: SSURGO considered as qualitative stratification (responsive vs buffered basins), not numeric threshold correction (no validated transfer function). fpac NRCS SSURGO MapServer point query returned 0 features at basin centroids -> context column deferred. USGS PWFDF per-fire collection exists; Madre-specific assessment not confirmed this session -> regional relationships remain primary, re-check pending.
