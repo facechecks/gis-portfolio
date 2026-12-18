@@ -24,3 +24,16 @@
   (A: 0.145 km² overlap, mean -0.014 m, std 0.228; B: 0.327 km² overlap, mean +0.004 m,
   std 0.213 — both noise-level, no detectable topographic change at 1 m), slope/rough
   per epoch/zone + morph_stats.json + dem_qa_{A,B,C}.png (visual QA'd).
+- 2026-12-18: synthetic known-answer test REBUILT per research (NOTES_denoising_research.md;
+  user directed research instead of trial-and-error after hard-step test failed structurally:
+  discontinuity -> border curvature blow-up). New test: analytic plane+tanh scarp (crest
+  y0=150, w=10 m), exact checks — slope 25.000°, plan curvature exactly 0, signed profile-
+  curvature zero-crossing at row 149 (crest 150, ±2 tol), interior rows only; separate
+  known-σ noise case MEASURES curvature noise floor (σ=0.05 → 6.67 /100 m raw, 0.64 after
+  3 m smoothing) instead of guessing thresholds. PASS. Also fixed fill_nan (scipy edt
+  returns (dist, indices) tuple; int-cast). headscarp_morph.py full run: curvature rasters
+  + curv_stats.json for 5 DEMs; per-DEM noise estimate (residual vs 2 m Gaussian)
+  0.21–0.29 m — corroborates diff-DEM noise 0.21–0.23 m (measurement precision). Scale-
+  space: raw curvature is noise-dominated except A_2018 (mean|prof| 63 vs ~36 floor); after
+  3 m smoothing A_2018 retains ~4× floor (13.9) — real headscarp-scale curvature signal;
+  B/C near floor. Next: presentation figure + writeup pair.

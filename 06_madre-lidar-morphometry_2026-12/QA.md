@@ -26,5 +26,12 @@
   on conclusions.
 - Visual QA: dem_qa_{A,B,C}.png inspected (hillshade + terrain + diff panels); tile
   mosaics coherent, no offset/garbage cells; diff panels near-flat as stats predict.
-- Pending: headscarp morphometry on 1 m DEMs (profile/plan curvature), presentation
-  figure + writeup pair, synthetic known-answer test.
+- Synthetic known-answer test rebuilt on analytic ground truth (plane+tanh scarp) per
+  NOTES_denoising_research.md: PASS (slope exact, plan curvature 0, profile-curvature
+  zero-crossing at crest row ±1, known-σ case measures curvature noise floor).
+- Noise corroboration: per-DEM residual-vs-smoothed noise 0.21–0.29 m matches diff-DEM
+  std 0.21–0.23 m → difference noise is measurement precision, not geolocation error.
+- Honest scale-space result: at native 1 m curvature is noise-dominated except A_2018;
+  after 3 m smoothing only A_2018 clearly exceeds the measured floor (~4×). Headscarp
+  curvature claims must cite the floor (curv_stats.json), not raw 1 m values.
+- Pending: presentation figure + writeup pair.
