@@ -1,22 +1,18 @@
-# GIS Portfolio — five projects built, one planned, one pipeline-to-product arc
+# Zero Cost, Full Stack — a GIS portfolio built on a home machine
 
-Each project moves from raw data → reproducible analysis → a browsable product.
-Scripts are saved with every build (reproducibility rule); QA logs record every
-check, method, and residual risk; non-deliverables stay local.
+Six GIS projects on free data, free software, and a lightweight local model — no cloud AI, no paid subscriptions. The point isn't just the maps: it's the demonstration that a local model can be piloted through real GIS work, with every bug and limitation documented in each project's QA log. The failures are the portfolio — wrong DEM tile, inverted AUC, wrapped grids, dropped streams, noise-level difference DEMs, negative event checks. That ledger is what supervised automation actually looks like.
 
-| # | Project | Product | Status |
-|---|---------|---------|--------|
-| 1 | [Madre post-fire debris-flow susceptibility](01_madre-postfire-debris-flow_2026-12/) | SHALSTAB pipeline + susceptibility map + scar GeoJSON | complete |
-| 2 | [Sacramento subsidence](02_sacramento-subsidence_2026-12/) | interferometric subsidence analysis | complete |
-| 3 | [Madre Landscape Explorer](03_madre-landscape-explorer_2026-12/site/index.html) | interactive web GIS (MapLibre, local tiles) | local-live |
-| 4 | [Post-fire flash-flood watch](04_postfire-flash-flood-watch_2026-12/) | live USGS/Open-Meteo watch: Gumbel verdicts + hybrid rain triggers + status map, daily automation | local-automation-live (deploy pending repo strategy) |
-| 5 | [Madre scar NDVI revegetation](05_madre-ndvi-revegetation_2026-12/) | Sentinel-2 anomaly series + season-matched recovery maps (73.3% scar recovered; control-validated) | complete (local; repo assembly on HOLD) |
-| 6 | *(next)* | — | planned |
+**Stack:** Python 3.13 (geopandas, rasterio/GDAL, laspy, shapely, pysheds, scikit-learn) · QGIS 4.4 with a TCP bridge so the agent could see the canvas · PostgreSQL 19 + PostGIS · MapLibre GL JS · headless-browser visual QA · GitHub Actions + Task Scheduler. Every figure comes from a saved script that reads only locally cached inputs. Every project carries a README (status/run), CHANGELOG (dated build history), and QA.md (every check, its method, result, residual risk).
 
-Project 3 opens as a live map: hillshade + susceptibility classes + mapped
-scar, click-for-class popups. Streams layer dropped (endpoint failures,
-documented in its QA.md).
+| # | Project | Axis | Deliverables |
+|---|---------|------|--------------|
+| 1 | [Madre post-fire debris-flow susceptibility](01_madre-postfire-debris-flow_2026-12/outputs/writeup.md) — SHALSTAB-style, July 2025 Madre Fire, SLO County | Python automation · validation | [map](01_madre-postfire-debris-flow_2026-12/outputs/presentable_map.png) · [writeup](01_madre-postfire-debris-flow_2026-12/outputs/writeup.md) · synthetic test AUC 1.0; 65.6% of scar cells high/very-high |
+| 2 | [Sacramento subsidence + levee risk](02_sacramento-subsidence_2026-12/outputs/writeup.md) — InSAR + National Levee Database in PostGIS | SQL · databases | [map](02_sacramento-subsidence_2026-12/outputs/presentable_map.png) · [writeup](02_sacramento-subsidence_2026-12/outputs/writeup.md) · units forensics (US Survey feet); −0.89 ft max drop |
+| 3 | [Madre Landscape Explorer](03_madre-landscape-explorer_2026-12/site/index.html) — MapLibre GL JS, plain tile folder, no server | JavaScript · web maps | [live map](03_madre-landscape-explorer_2026-12/site/index.html) · [writeup](03_madre-landscape-explorer_2026-12/outputs/writeup.md) · click-for-class popups; headless-screenshot QA |
+| 4 | [Post-fire flash-flood watch](04_postfire-flash-flood-watch_2026-12/outputs/writeup.md) — USGS Water Data + Open-Meteo, Gumbel exceedance, hybrid rain triggers | Live data · scheduling | [status map](04_postfire-flash-flood-watch_2026-12/outputs/status_map.png) · [writeup](04_postfire-flash-flood-watch_2026-12/outputs/writeup.md) · daily cron (Task Scheduler + GitHub Actions), exit codes 0/1/2 |
+| 5 | [Madre scar NDVI revegetation](05_madre-ndvi-revegetation_2026-12/outputs/writeup.md) — Sentinel-2 L2A, 119 scenes, unburned control | Earth observation time series | [map](05_madre-ndvi-revegetation_2026-12/outputs/presentable_map.png) · [writeup](05_madre-ndvi-revegetation_2026-12/outputs/writeup.md) · 73.3% recovered, control-validated; dNBR low-moderate severity |
+| 6 | [LiDAR morphometry](06_madre-lidar-morphometry_2026-12/outputs/writeup.md) — USGS 3DEP LPC, headscarp zones, difference DEMs | 3D · LiDAR · point clouds | [figure](06_madre-lidar-morphometry_2026-12/outputs/figures/p06_presentation.png) · [writeup](06_madre-lidar-morphometry_2026-12/outputs/writeup.md) · measured noise floor, not guessed; honest no-detectable-change limit |
 
-Each project folder carries README.txt (status/run), CHANGELOG.md (build
-history), QA.md (executed checks), outputs/ (deliverables), scripts/ (saved
-builds).
+54 commits across five evenings. The same county where the degree work happened is the study area again. Free data, free software, free weights — evenings were the only cost.
+
+Each project folder carries `README.txt` (status + exact run commands), `CHANGELOG.md` (dated build history), `QA.md` (executed checks and residual risks), `outputs/` (deliverables), and `scripts/` (saved builds).
