@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-19",
  "alert": false,
  "fetch_error": false,
  "rain_alert": false,
@@ -8,9 +8,9 @@
    "site": "11136800",
    "verdict": "BELOW",
    "max_mm": {
-    "1": 0.0,
-    "6": 0.0,
-    "24": 0.0
+    "1": 1.4,
+    "6": 3.1,
+    "24": 4.2
    },
    "threshold_mm": {
     "1": 32.4,
@@ -22,9 +22,9 @@
    "site": "11136710",
    "verdict": "BELOW",
    "max_mm": {
-    "1": 0.0,
-    "6": 0.0,
-    "24": 0.0
+    "1": 0.6,
+    "6": 1.5,
+    "24": 2.6
    },
    "threshold_mm": {
     "1": 32.4,
@@ -36,9 +36,9 @@
    "site": "11138500",
    "verdict": "BELOW",
    "max_mm": {
-    "1": 0.0,
-    "6": 0.0,
-    "24": 0.0
+    "1": 10.1,
+    "6": 14.0,
+    "24": 14.6
    },
    "threshold_mm": {
     "1": 32.4,
@@ -50,9 +50,9 @@
    "site": "11136600",
    "verdict": "BELOW",
    "max_mm": {
-    "1": 0.0,
-    "6": 0.0,
-    "24": 0.0
+    "1": 0.5,
+    "6": 1.1,
+    "24": 2.5
    },
    "threshold_mm": {
     "1": 32.4,
@@ -66,30 +66,29 @@
    "site": "11136800",
    "name": "Cuyama R bl Buckhorn Cyn",
    "verdict": "BELOW T2",
-   "value": 1.54,
-   "date": "2026-12-16",
+   "value": 1.49,
+   "date": "2026-12-17",
    "approval": "Provisional",
    "qualifiers": [],
    "T2": 1269.0,
    "T5": 2649.0,
-   "stale_days": 1,
+   "stale_days": 2,
    "note": ""
   },
   {
    "site": "11136710",
    "name": "Cuyama R nr New Cuyama",
-   "verdict": "DRY/NO VALUE",
-   "value": null,
-   "date": "2026-12-16",
+   "verdict": "BELOW T2",
+   "value": 10.2,
+   "date": "2026-12-17",
    "approval": "Provisional",
    "qualifiers": [
-    "DRY",
-    "ESTIMATED"
+    "DRY"
    ],
    "T2": 1080.0,
    "T5": 2042.0,
-   "stale_days": 1,
-   "note": "qualifier=['DRY', 'ESTIMATED']"
+   "stale_days": 2,
+   "note": ""
   },
   {
    "site": "11138500",
@@ -103,12 +102,12 @@
    "name": "Santa Barbara Cyn nr Ventucopa",
    "verdict": "BELOW T2",
    "value": 0.05,
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "approval": "Provisional",
    "qualifiers": [],
    "T2": 191.0,
    "T5": 383.0,
-   "stale_days": 1,
+   "stale_days": 2,
    "note": ""
   }
  ]
