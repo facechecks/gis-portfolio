@@ -10,9 +10,12 @@ status map layout finalized (full-height map + wrapped soil panel). Version
 history: v1.0 local automation -> v1.1 rain trigger layer -> v1.2 hybrid
 thresholds -> v1.3 map/soil panel -> v1.4 layout + provenance audit. Automation
 done locally:
-watch runner tested live, run_watch.bat works, Windows Task Scheduler entry
-'P04_flashflood_watch' daily 07:00 (interactive logon mode). GitHub Actions
-workflow staged (.github/workflows/watch.yml) — deploy HOLD with repo strategy.
+watch runner tested live, run_watch.bat works. Local Windows Task Scheduler
+entry 'P04_flashflood_watch' (daily 07:00) ran 2026-12-17..19, then was
+RETIRED 2026-12-19 (task unregistered) — scheduling moved fully to GitHub
+Actions (.github/workflows/watch.yml, 14:15 UTC daily, commits refreshed
+outputs back to master so the Pages status map self-updates). run_watch.bat
+is kept as a manual-convenience wrapper only (no scheduler entry exists).
 Fire anchor: Madre Fire, discovered 2025-07-02, 80,779 ac (CAL FIRE).
 
 RAIN TRIGGER THRESHOLDS — HYBRID PROVENANCE (adopted 2026-12-17):
@@ -42,8 +45,10 @@ FILES
                              outputs/watch_status.json + watch_log.md +
                              verdict-colored status_map.png (re-rendered each run);
                              exit 0 normal | 1 alert >=T2 | 2 fetch failure
-  scripts/run_watch.bat      wrapper (logs to outputs/watch_run.log)
-  .github/workflows/watch.yml staged Actions cron (deploy HOLD)
+  scripts/run_watch.bat      manual wrapper (logs to outputs/watch_run.log);
+                             local Task Scheduler entry retired 2026-12-19
+  .github/workflows/watch.yml repo-root Actions cron — LIVE (14:15 UTC daily,
+                             auto-commits refreshed outputs; deploy done)
   outputs/raw/               cached inputs (reproducibility; ~12 MB, committed)
   nondeliverables/           probes (gitignored)
 
