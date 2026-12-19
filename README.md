@@ -3,7 +3,7 @@
 Thank you so much for making the time to read this, I truly appreciate it. I'm currently working as a pharmacy technician, and this portfolio is my return to the field I studied. It entails six GIS projects built entirely on free data, free software, and local AI. The point isn't just the maps, it's the demonstration that a lightweight local model can be piloted through some real GIS work. I've made sure every bug and limitation is documented in each project's QA log. Some figures are rough at the edges (I imagine a bigger model is probably a lot better at matplotlib!), but the data is sound, and the rough edges are documented. 
 
 
-Feel free to read the writeup below the table going through the details. **Or not, and just shoot me an email, I'd much rather just chat with you directly!**
+Feel free to read the writeup below the table going through the details. **Or not, and just shoot me an email (on my resume), I'd much rather just chat with you directly!**
 
 
 **Stack:** Python 3.13 (geopandas, rasterio/GDAL, laspy, shapely, pysheds, scikit-learn) · QGIS 4.4 with a TCP bridge so the agent could see the canvas · PostgreSQL 19 + PostGIS · MapLibre GL JS · headless-browser visual QA · GitHub Actions for the live watch cron. Every figure comes from a saved script that reads only locally cached inputs. 
