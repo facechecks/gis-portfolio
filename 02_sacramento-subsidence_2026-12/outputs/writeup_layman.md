@@ -14,7 +14,7 @@ levees into a spatial database (PostgreSQL/PostGIS), measured the sinking
 along each levee, and ranked which levees sit over the worst-ground-sinking
 areas.
 
-**The tricky part that mattered.** The satellite map's numbers are in feet,
+**The tricky part.** The satellite map's numbers are in feet,
 not meters — a wrong assumption would have inflated every number by 3x.
 I confirmed the units five independent ways before trusting anything. I also
 caught that blank areas in the map mean "no measurement," not "no sinking,"
