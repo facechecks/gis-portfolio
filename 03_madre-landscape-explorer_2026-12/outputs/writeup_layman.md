@@ -1,6 +1,6 @@
 # Madre Landscape Explorer — plain-language summary
 
-**The story in one paragraph.** Project 01 produced a scientific map of where
+Project 01 produced a scientific map of where
 burned ground might fail in the next big rain. This project turned that map
 into something anyone can use: an interactive website where you pan and zoom
 over the Madre fire area, flip layers on and off, and click any spot to read

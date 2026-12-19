@@ -1,6 +1,6 @@
 # Madre Fire post-fire map — plain-language summary
 
-**The story in one paragraph.** Wildfire baked San Luis Obispo's hillslopes; the
+Wildfire baked San Luis Obispo's hillslopes; the
 next big rain will send debris flows down from the burn scar into the valleys
 below. This project mapped WHERE inside the Madre Fire scar the ground is most
 likely to fail — and showed the rivers (Cuyama River and its streams) and trails

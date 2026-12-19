@@ -1,6 +1,6 @@
 # Post-fire Flash-flood Watch — plain-language summary
 
-**The story in one paragraph.** After a big fire, the next hard rain can send
+After a big fire, the next hard rain can send
 sudden floods down creeks that never ran that hard before — the burned ground
 sheds water instead of soaking it up. This project builds a watch that answers
 "is that happening right now?" automatically: it pulls live streamflow from US
