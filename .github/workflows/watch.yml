@@ -4,6 +4,11 @@ name: flashflood-watch
 on:
   schedule: [{cron: "15 14 * * *"}]   # 14:15 UTC daily (~7 AM Pacific)
   workflow_dispatch:
+
+# Serialize runs so an auto-refresh push never races another run's push.
+concurrency:
+  group: watch-refresh
+  cancel-in-progress: false
 jobs:
   watch:
     runs-on: ubuntu-latest
@@ -20,3 +25,12 @@ jobs:
             04_postfire-flash-flood-watch_2026-12/outputs/watch_status.json
             04_postfire-flash-flood-watch_2026-12/outputs/status_map.png
             04_postfire-flash-flood-watch_2026-12/outputs/watch_log.md
+      - name: Commit refreshed outputs
+        if: always()
+        run: |
+          git config user.name "facechecks"
+          git config user.email "370800768+facechecks@users.noreply.github.com"
+          git add 04_postfire-flash-flood-watch_2026-12/outputs
+          git diff --cached --quiet || git commit -m "watch: auto-refresh (${GITHUB_REF_NAME})"
+          git pull --rebase -X theirs origin master
+          git push origin HEAD:master
