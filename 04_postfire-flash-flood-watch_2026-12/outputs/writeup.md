@@ -73,7 +73,7 @@ so the driver layer can flag conditions before the streams move. Thresholds
 are indicative — regional empirical, not fire-specific; precipitation is
 model output, not gauge observations.
 
-## How it was built (the part that mattered)
+## How it was built
 - Gage selection was evidence-driven: 7 candidates -> 4, each drop verified
   against the API (no records = dropped, not assumed).
 - The coverage gap is the finding: the Sisquoc gage was offline for the entire

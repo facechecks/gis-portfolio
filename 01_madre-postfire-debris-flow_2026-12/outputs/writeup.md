@@ -34,7 +34,7 @@ infinite-slope factor of safety: pre-fire c=5 kPa, ru=0.50; post-fire c=1.5 kPa
 TWI 8, capped 0.95). Classes: FS<1.0 very high, <1.25 high, <1.5 moderate, else low.
 High classes clipped to scar -> GeoJSON.
 
-## How the map was built (the part that mattered)
+## How the map was built
 The map is only as good as the bugs it survived. Each was caught by a check, not
 by luck:
 - **Wrong-DEM-tile bug:** the first real run used a tile covering 34-35 N — hundreds

@@ -33,7 +33,7 @@ free tools and cached inputs, deployable to static hosting without a tile server
 - Serve: any static file server (`python -m http.server` locally; GitHub Pages /
   Cloudflare for deploy — deploy + repo strategy currently HOLD).
 
-## How it was built (the part that mattered)
+## How it was built
 Every defect was caught by a check, not luck:
 - **sin vs sinh** in the Mercator inverse put tiles ~4 deg south (QA georeference).
 - **Degrees passed to a meter-space transform** — unit mismatch in the tile math.
