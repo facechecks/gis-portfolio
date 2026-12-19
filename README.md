@@ -1,8 +1,12 @@
-# Zero Cost, Full Stack — a GIS portfolio built on a home machine
+**Zero Cost GIS Portfolio with Local Hosted AI**
 
-Six GIS projects on free data, free software, and a lightweight local model — no cloud AI, no paid subscriptions. The point isn't just the maps: it's the demonstration that a local model can be piloted through real GIS work, with every bug and limitation documented in each project's QA log. The failures are the portfolio — wrong DEM tile, inverted AUC, wrapped grids, dropped streams, noise-level difference DEMs, negative event checks. That ledger is what supervised automation actually looks like.
+Thank you so much for making the time to read this, I truly appreciate it. I'm currently working as a pharmacy technician, and this portfolio is my return to the field I studied. It entails six GIS projects built entirely on free data, free software, and local AI. The point isn't just the maps, it's the demonstration that a lightweight local model can be piloted through some real GIS work. I've made sure every bug and limitation is documented in each project's QA log. Some figures are rough at the edges (I imagine a bigger model is probably a lot better at matplotlib!), but the data is sound, and the rough edges are documented. 
 
-**Stack:** Python 3.13 (geopandas, rasterio/GDAL, laspy, shapely, pysheds, scikit-learn) · QGIS 4.4 with a TCP bridge so the agent could see the canvas · PostgreSQL 19 + PostGIS · MapLibre GL JS · headless-browser visual QA · GitHub Actions + Task Scheduler. Every figure comes from a saved script that reads only locally cached inputs. Every project carries a README (status/run), CHANGELOG (dated build history), and QA.md (every check, its method, result, residual risk).
+
+Feel free to read the writeup below the table going through the details. **Or not, and just shoot me an email, I'd much rather just chat with you directly!**
+
+
+**Stack:** Python 3.13 (geopandas, rasterio/GDAL, laspy, shapely, pysheds, scikit-learn) · QGIS 4.4 with a TCP bridge so the agent could see the canvas · PostgreSQL 19 + PostGIS · MapLibre GL JS · headless-browser visual QA · GitHub Actions + Task Scheduler. Every figure comes from a saved script that reads only locally cached inputs. 
 
 | # | Project | Axis | Deliverables |
 |---|---------|------|--------------|
@@ -13,6 +17,32 @@ Six GIS projects on free data, free software, and a lightweight local model — 
 | 5 | [Madre scar NDVI revegetation](05_madre-ndvi-revegetation_2026-12/outputs/writeup.md) — Sentinel-2 L2A, 119 scenes, unburned control | Earth observation time series | [map](05_madre-ndvi-revegetation_2026-12/outputs/presentable_map.png) · [writeup](05_madre-ndvi-revegetation_2026-12/outputs/writeup.md) · 73.3% recovered, control-validated; dNBR low-moderate severity |
 | 6 | [LiDAR morphometry](06_madre-lidar-morphometry_2026-12/outputs/writeup.md) — USGS 3DEP LPC, headscarp zones, difference DEMs | 3D · LiDAR · point clouds | [figure](06_madre-lidar-morphometry_2026-12/outputs/figures/p06_presentation.png) · [writeup](06_madre-lidar-morphometry_2026-12/outputs/writeup.md) · measured noise floor, not guessed; honest no-detectable-change limit |
 
-54 commits across five evenings. The same county where the degree work happened is the study area again. Free data, free software, free weights — evenings were the only cost.
-
 Each project folder carries `README.txt` (status + exact run commands), `CHANGELOG.md` (dated build history), `QA.md` (executed checks and residual risks), `outputs/` (deliverables), and `scripts/` (saved builds).
+
+**Rebuilding a GIS Career on a Home Machine**
+
+I have spent the last few years watching AI get better in public. The Will Smith spaghetti videos were a good yardstick. Early ones were obvious nonsense. Later ones started to look like something that could fool my dad. At the same time the bigger picture kept shifting: more capable models, better open weights, and the slow arrival of things that felt closer to fast, automatic reasoning instead of long step-by-step chains. I kept track of the releases and the hardware requirements because I wanted to know when the tools would finally fit on a normal home machine.
+
+In December 2026 that moment arrived. A modified Qwen release (Swift-Qwen4-35B-A3B, an Apache 2.0 derivative of the Qwen4-35B-A3B Mixture-of-Experts model with roughly 3 billion active parameters) showed up in a lightweight quant that would run locally on my 12 GB VRAM machine. No cloud, no subscription. I downloaded it the same week and started building. On that hardware I worked inside a 100k context window, so I kept updating the project artifacts constantly. Every README, QA note, and toolbox entry was written so a fresh agent with a clean context could pick up the work without me having to re-explain the traps.
+
+The portfolio is six projects on free data and free software. The model produced plausible maps and code in minutes. My job was not just to catch what was geographically wrong, design the checks, and document where the results came from. It was to demonstrate that I could pilot a lightweight, fully local model through a wide range of GIS work while paying absolutely nothing.
+
+I built the local stack as I went: Python 3.13 with geopandas, rasterio, GDAL, laspy, shapely, and the rest; QGIS 4.4 with a simple TCP bridge so the agent could see the canvas; PostgreSQL 19 with PostGIS; and a headless browser for checking web maps. I kept a running list of the traps I hit (rasterio clears its destination on reproject, prefer range reads over full tile downloads, ESRI:102009 is Lambert conformal conic not Albers, geopandas simplify can drop columns). Every figure had to come from a saved script that only read cached inputs. Each project got a README, a CHANGELOG, and a QA.md. Anything that did not belong went into a quarantine folder. Those files were the handoff for the next context window.
+
+The six projects cover the main axes that show up in postings: Python automation, SQL and databases, JavaScript and web maps, live data and scheduling, Earth observation time series, and LiDAR. Each one has a moment where something looked fine until it did not.
+
+The first was a SHALSTAB-style debris-flow susceptibility map for the July 2025 Madre Fire in San Luis Obispo County (80,779 acres). D8 routing, wetness-index pore pressure, fire-reduced cohesion. About 65.6 percent of the scar cells landed in the high or very-high classes, mostly on slopes near 17 degrees. A synthetic test scored a perfect AUC. Visual QA caught the wrong DEM tile (centered a full degree too far south). The synthetic test caught an inverted mechanism that had flipped the AUC. An outside report’s CRS claim checked out; I rebuilt the GeoJSON and confirmed none of the 59,028 cells were missed. Later atmospheric-river sites in November 2026 were urban and culvert failures outside the scar. The model correctly left them alone. That negative result is in the write-up.
+
+The second pulled InSAR from DWR SGMA and the National Levee Database into PostGIS. Five separate lines of evidence showed the displacement values were in U.S. Survey feet. The largest drop was RD 0108 River Farms at −0.89 ft. The hotspots sit in the Yolo Bypass, Cache Creek, and Knights Landing non-accredited areas. Most of the work was just being careful with units and SQL.
+
+The third is a MapLibre GL JS explorer for the Madre landscape. Plain tile folder, no server, no account, CDN libraries, no build step. Click a class and the popup reads the palette. Headless screenshots for visual QA. The streams layer failed on the endpoints, so I dropped it and wrote that down. It is the JavaScript piece.
+
+The fourth is a live flash-flood watch. USGS Water Data APIs and Open-Meteo precipitation, scored against the 2005–2026 record with a Gumbel exceedance. Four of seven candidate gages survived after I checked the rest had no usable records (Sisquoc had a 607-day gap). The thresholds are hybrid: a fire-specific 1-hour bar of 32.4 mm from the Madre PWFDF data, versus the regional Cannon 2011 6-hour and 24-hour numbers treated as indicative only. The fire-specific 1-hour value is roughly three times the regional lower bound. It runs every morning at 7 via Task Scheduler, and the GitHub Actions workflow is live. Exit codes 0, 1, and 2 report the status.
+
+The fifth tracks NDVI recovery on the Madre scar with Sentinel-2. Earth Search STAC into range reads, 119 scenes. Monthly anomalies with an unburned control as the check. Season-matched July–September maps show 73.3 percent of the scar pixels recovered, and the control confirmed it. dNBR says the fire was low to moderate (pixels above 0.66 are 0.03 percent). North aspects recovered at 78 percent, south at 70 percent.
+
+The sixth is LiDAR morphometry on the headscarp zones. All 44 LAZ tiles downloaded clean (1.3 GB). Seven DEMs from 2018 QL2 and 2023 QL1, geoid-reconciled, plus two difference DEMs. A synthetic plane-plus-scarp test passed. I measured the noise floor instead of guessing it (0.21 to 0.29 m). The difference DEMs sit at noise level over the small overlap areas (0.145 and 0.327 km²), so there is no detectable 1 m change. That limit is written plainly. The synthetic gate also caught an np.roll wrap bug in an early derivative fix; border contamination had inflated a curvature claim about four times. The corrected number is raw curvature about 1.8 times the noise floor (real, but weak). Two CRS problems were caught and fixed along the way.
+
+Fifty-four commits across five evenings. All six projects finished locally. Every figure is script-generated from cached inputs. The failures are the portfolio: wrong tile, inverted AUC, wrapped grids, dropped streams, noise-level difference DEMs, negative event checks. That ledger is what supervised automation actually looks like.
+
+The same county where I did the degree work is the study area again. Free data, free software, free weights. Evenings were the only cost to return to my passion in this.

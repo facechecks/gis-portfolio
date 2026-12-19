@@ -96,7 +96,7 @@ if rain_alert: alert=True
 status={"generated":today.isoformat(),"alert":alert,"fetch_error":error,"rain_alert":rain_alert,
         "rainfall":rain_rows,"gages":rows}
 json.dump(status,open(os.path.join(OUT,"watch_status.json"),"w"),indent=1)
-with open(os.path.join(OUT,"watch_log.md"),"a") as f:
+with open(os.path.join(OUT,"watch_log.md"),"a",encoding="utf-8") as f:
     f.write(f"\n## {today.isoformat()} — {'ALERT' if alert else 'normal'}\n")
     for r in rows:
         v=r["value"]
