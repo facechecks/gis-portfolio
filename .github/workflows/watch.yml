@@ -1,0 +1,22 @@
+# P04 watch — live cloud cron. GitHub only schedules workflows from the REPO ROOT,
+# so this file lives at root and prefixes project paths. Alert = non-zero exit on >=T2 verdict.
+name: flashflood-watch
+on:
+  schedule: [{cron: "15 14 * * *"}]   # 14:15 UTC daily (~7 AM Pacific)
+  workflow_dispatch:
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install matplotlib
+      - run: python 04_postfire-flash-flood-watch_2026-12/scripts/watch.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watch-status
+          path: |
+            04_postfire-flash-flood-watch_2026-12/outputs/watch_status.json
+            04_postfire-flash-flood-watch_2026-12/outputs/status_map.png
+            04_postfire-flash-flood-watch_2026-12/outputs/watch_log.md
