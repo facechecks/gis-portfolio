@@ -5,6 +5,9 @@ on:
   schedule: [{cron: "15 14 * * *"}]   # 14:15 UTC daily (~7 AM Pacific)
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 # Serialize runs so an auto-refresh push never races another run's push.
 concurrency:
   group: watch-refresh
