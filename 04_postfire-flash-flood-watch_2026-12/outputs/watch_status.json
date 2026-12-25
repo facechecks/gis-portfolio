@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "alert": false,
  "fetch_error": false,
  "rain_alert": false,
@@ -8,9 +8,9 @@
    "site": "11136800",
    "verdict": "BELOW",
    "max_mm": {
-    "1": 4.0,
-    "6": 5.1,
-    "24": 7.6
+    "1": 0.4,
+    "6": 0.4,
+    "24": 0.4
    },
    "threshold_mm": {
     "1": 32.4,
@@ -36,9 +36,9 @@
    "site": "11138500",
    "verdict": "BELOW",
    "max_mm": {
-    "1": 1.8,
-    "6": 2.9,
-    "24": 2.9
+    "1": 2.2,
+    "6": 2.6,
+    "24": 2.6
    },
    "threshold_mm": {
     "1": 32.4,
@@ -48,17 +48,8 @@
   },
   {
    "site": "11136600",
-   "verdict": "BELOW",
-   "max_mm": {
-    "1": 0.0,
-    "6": 0.0,
-    "24": 0.0
-   },
-   "threshold_mm": {
-    "1": 32.4,
-    "6": 24.8,
-    "24": 49.7
-   }
+   "verdict": "FETCH ERROR",
+   "error": "<urlopen error _ssl.c:1018: The handshake operation timed out>"
   }
  ],
  "gages": [
@@ -66,8 +57,8 @@
    "site": "11136800",
    "name": "Cuyama R bl Buckhorn Cyn",
    "verdict": "BELOW T2",
-   "value": 1.47,
-   "date": "2026-12-23",
+   "value": 1.44,
+   "date": "2026-12-24",
    "approval": "Provisional",
    "qualifiers": [],
    "T2": 1269.0,
@@ -87,7 +78,7 @@
    ],
    "T2": 1080.0,
    "T5": 2042.0,
-   "stale_days": 5,
+   "stale_days": 6,
    "note": ""
   },
   {
@@ -101,8 +92,8 @@
    "site": "11136600",
    "name": "Santa Barbara Cyn nr Ventucopa",
    "verdict": "BELOW T2",
-   "value": 0.07,
-   "date": "2026-12-23",
+   "value": 0.06,
+   "date": "2026-12-24",
    "approval": "Provisional",
    "qualifiers": [],
    "T2": 191.0,
