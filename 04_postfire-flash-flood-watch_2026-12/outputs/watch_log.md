@@ -376,3 +376,13 @@
 - 11136710 rain: BELOW (1h 4.7/32.4, 6h 10.5/24.8, 24h 11.1/49.7 mm)
 - 11138500 rain: BELOW (1h 5.8/32.4, 6h 11.9/24.8, 24h 12.7/49.7 mm)
 - 11136600 rain: BELOW (1h 1.4/32.4, 6h 3.6/24.8, 24h 3.6/49.7 mm)
+
+## 2026-12-28 — normal
+- 11136800 Cuyama R bl Buckhorn Cyn: BELOW T2 @ 1.37 cfs (2026-12-27, Provisional)
+- 11136710 Cuyama R nr New Cuyama: BELOW T2 @ 9.52 cfs (2026-12-26, Provisional)
+- 11138500 : NO DATA (no 00060/00003 records in last 30 days)
+- 11136600 Santa Barbara Cyn nr Ventucopa: BELOW T2 @ 0.05 cfs (2026-12-27, Provisional)
+- 11136800 rain: BELOW (1h 5.6/32.4, 6h 12.8/24.8, 24h 18.3/49.7 mm)
+- 11136710 rain: BELOW (1h 2.8/32.4, 6h 7.4/24.8, 24h 10.9/49.7 mm)
+- 11138500 rain: BELOW (1h 6.5/32.4, 6h 17.7/24.8, 24h 22.0/49.7 mm)
+- 11136600 rain: BELOW (1h 3.2/32.4, 6h 10.8/24.8, 24h 12.3/49.7 mm)
