@@ -426,3 +426,13 @@
 - 11136710 rain: EXCEEDED (1h 21.2/32.4, 6h 48.6/24.8, 24h 79.2/49.7 mm)
 - 11138500 rain: EXCEEDED (1h 26.6/32.4, 6h 39.6/24.8, 24h 82.9/49.7 mm)
 - 11136600 rain: FETCH ERROR (<urlopen error _ssl.c:1018: The handshake operation timed out>)
+
+## 2027-01-02 — ALERT
+- 11136800 Cuyama R bl Buckhorn Cyn: BELOW T2 @ 853.0 cfs (2027-01-01, Provisional)
+- 11136710 Cuyama R nr New Cuyama: BELOW T2 @ 193.0 cfs (2027-01-01, Provisional)
+- 11138500 Sisquoc R nr Sisquoc: BELOW T2 @ 1310.0 cfs (2027-01-01, Provisional)
+- 11136600 Santa Barbara Cyn nr Ventucopa: BELOW T2 @ 63.9 cfs (2027-01-01, Provisional)
+- 11136800 rain: EXCEEDED (1h 53.3/32.4, 6h 59.4/24.8, 24h 97.7/49.7 mm)
+- 11136710 rain: EXCEEDED (1h 21.2/32.4, 6h 48.6/24.8, 24h 90.0/49.7 mm)
+- 11138500 rain: EXCEEDED (1h 26.6/32.4, 6h 44.0/24.8, 24h 99.1/49.7 mm)
+- 11136600 rain: EXCEEDED (1h 11.2/32.4, 6h 28.1/24.8, 24h 56.7/49.7 mm)
